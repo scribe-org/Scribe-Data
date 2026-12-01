@@ -10,7 +10,7 @@ Scribe-Data tries to follow [semantic versioning](https://semver.org/), a MAJOR.
 
 Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
-## Scribe-Data 6.1.1
+## Scribe-Data v6.1.1
 
 ### 🐞 Bug Fixes
 
