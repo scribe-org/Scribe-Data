@@ -20,6 +20,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 - Added test coverage for earlier-only fields and `--fail-under` in `compare_log_files` ([#735](https://github.com/scribe-org/Scribe-Data/issues/735)).
 
+### ⬆️ Dependencies
+
+- All development dependencies were updated.
+
 ## Scribe-Data 6.1.0
 
 ### ✨ Features
