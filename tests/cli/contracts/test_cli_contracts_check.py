@@ -80,12 +80,12 @@ def test_cli_contracts_with_dir(
     """
     Test check_contracts with a specified directory.
     """
-    mock_check.return_value = {"English": {"verbs": ["future"]}}
+    mock_check.return_value = {}
 
     check_contracts(output_dir=str(mock_export_dir))
 
     mock_check.assert_called_once_with(mock_export_dir)
-    mock_print.assert_called_once_with({"English": {"verbs": ["future"]}})
+    mock_print.assert_called_once_with({})
 
 
 @patch("scribe_data.cli.contracts.check.check_contract_data_completeness")
@@ -115,11 +115,13 @@ def test_cli_contracts_nonexistent_dir(mock_path: MagicMock) -> None:
     mock_path.return_value.exists.return_value = False
 
     with patch("builtins.print") as mock_print:
-        check_contracts(output_dir="nonexistent_dir")
+        with pytest.raises(SystemExit) as exc_info:
+            check_contracts(output_dir="nonexistent_dir")
 
-        mock_print.assert_called_once()
-        assert "Error: Directory" in mock_print.call_args[0][0]
-        assert "does not exist" in mock_print.call_args[0][0]
+    assert exc_info.value.code == 1
+    mock_print.assert_called_once()
+    assert "Error: Directory" in mock_print.call_args[0][0]
+    assert "does not exist" in mock_print.call_args[0][0]
 
 
 @patch("scribe_data.cli.contracts.check.data_contracts_langs", ["English"])
