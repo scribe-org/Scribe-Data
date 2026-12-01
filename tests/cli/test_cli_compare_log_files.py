@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for comparing Scribe-Data log files."""
+"""
+Tests for comparing Scribe-Data log files.
+"""
 
 import json
 from pathlib import Path

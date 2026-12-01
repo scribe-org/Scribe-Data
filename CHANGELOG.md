@@ -10,6 +10,12 @@ Scribe-Data tries to follow [semantic versioning](https://semver.org/), a MAJOR.
 
 Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
+## Scribe-Data 6.1.1
+
+### ✅ Tests
+
+- Added test coverage for earlier-only fields and `--fail-under` in `compare_log_files` ([#735](https://github.com/scribe-org/Scribe-Data/issues/735)).
+
 ## Scribe-Data 6.1.0
 
 ### ✨ Features
@@ -24,7 +30,6 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 - Tests have been added to check the project structure.
 - Tests were added for Unicode data updates ([#733](https://github.com/scribe-org/Scribe-Data/pull/733)).
-- Added test coverage for earlier-only fields and `--fail-under` in `compare_log_files` ([#735](https://github.com/scribe-org/Scribe-Data/issues/735)).
 
 ### ♻️ Code Refactoring
 
