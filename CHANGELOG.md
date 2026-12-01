@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## Scribe-Data 6.1.1
 
+### 🐞 Bug Fixes
+
+- The `check_contracts` functionality of the CLI now exists with `1` in case the check fails.
+
 ### ✅ Tests
 
 - Added test coverage for earlier-only fields and `--fail-under` in `compare_log_files` ([#735](https://github.com/scribe-org/Scribe-Data/issues/735)).

@@ -4,6 +4,7 @@ Functions for checking data exports against their contracts.
 """
 
 import json
+import sys
 from pathlib import Path
 
 from scribe_data.cli.contracts.filter import (
@@ -46,10 +47,12 @@ def check_contracts(
         print(
             f"Error: Directory {export_dir} does not exist.\nPlease use export JSON first."
         )
-        return
+        sys.exit(1)
 
     missing_forms = check_contract_data_completeness(export_dir)
     print_missing_forms(missing_forms)
+    if missing_forms:
+        sys.exit(1)
 
 
 # MARK: Check Data
