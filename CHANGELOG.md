@@ -24,7 +24,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 - All development dependencies were updated.
 
-## Scribe-Data 6.1.0
+## Scribe-Data v6.1.0
 
 ### ✨ Features
 
