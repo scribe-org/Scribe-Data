@@ -47,8 +47,16 @@ def check_contracts(
         )
         sys.exit(1)
 
+    contracts_by_language = _get_contracts_by_language(contracts_path)
+    if not contracts_by_language:
+        print(
+            f"Error: No usable contracts found in {contracts_path}. "
+            "Name contract files by ISO language code, for example en.yaml."
+        )
+        sys.exit(1)
+
     missing_forms = check_contract_data_completeness(
-        export_dir, contracts_dir=contracts_path
+        export_dir, contracts_by_language=contracts_by_language
     )
     print_missing_forms(missing_forms)
     if missing_forms:
@@ -91,7 +99,7 @@ def check_contract_data_completeness(
     export_dir: Path,
     language: str | None = None,
     *,
-    contracts_dir: Path = DATA_CONTRACTS_DIR,
+    contracts_by_language: dict[str, Path] | None = None,
 ) -> dict[str, dict[str, list[str]]]:
     """
     Validate exported data contracts against their metadata requirements.
@@ -107,8 +115,9 @@ def check_contract_data_completeness(
     language : str, optional
         Specific language to check. If None, checks all languages in the directory.
 
-    contracts_dir : Path, optional, default=DATA_CONTRACTS_DIR
-        Directory containing the contracts to check data against.
+    contracts_by_language : dict[str, Path], optional
+        Contract paths keyed by lowercase language name. Uses the bundled
+        contracts if omitted.
 
     Returns
     -------
@@ -142,7 +151,9 @@ def check_contract_data_completeness(
     else:
         return {}
 
-    contracts_by_language = _get_contracts_by_language(contracts_dir)
+    if contracts_by_language is None:
+        contracts_by_language = _get_contracts_by_language(DATA_CONTRACTS_DIR)
+
     missing_forms = {}
     for lang_dir_name in languages_to_check:
         if (contract_file := contracts_by_language.get(lang_dir_name.lower())) is None:

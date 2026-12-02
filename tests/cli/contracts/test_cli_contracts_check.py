@@ -85,9 +85,10 @@ def test_cli_contracts_with_dir(
 
     check_contracts(output_dir=str(mock_export_dir))
 
-    mock_check.assert_called_once_with(
-        mock_export_dir, contracts_dir=DATA_CONTRACTS_DIR
-    )
+    mock_check.assert_called_once()
+    args, kwargs = mock_check.call_args
+    assert args == (mock_export_dir,)
+    assert kwargs["contracts_by_language"]["english"] == DATA_CONTRACTS_DIR / "en.yaml"
     mock_print.assert_called_once_with({})
 
 
@@ -199,6 +200,33 @@ def test_cli_contracts_rejects_missing_custom_directory(
     assert (
         f"Contracts directory {contracts_dir} does not exist" in capsys.readouterr().out
     )
+
+
+@pytest.mark.parametrize(
+    "contract_name", [None, "english.yaml"], ids=["empty", "misnamed"]
+)
+def test_cli_contracts_rejects_directory_without_usable_contracts(
+    contract_name: str | None,
+    tmp_path: Path,
+    mock_export_dir: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """An empty directory or a folder with only misnamed contracts fails the check."""
+    contracts_dir = tmp_path / "contracts"
+    contracts_dir.mkdir()
+    if contract_name is not None:
+        (contracts_dir / contract_name).write_text(
+            "nouns:\n  numbers:\n    singular: singular\n", encoding="utf-8"
+        )
+
+    with pytest.raises(SystemExit) as exc_info:
+        check_contracts(contracts_dir=contracts_dir, output_dir=str(mock_export_dir))
+
+    assert exc_info.value.code == 1
+    output = capsys.readouterr().out
+    assert f"No usable contracts found in {contracts_dir}" in output
+    assert "en.yaml" in output
+    assert "All languages have complete data contracts!" not in output
 
 
 @patch("scribe_data.cli.contracts.check.filter_contract_metadata")
