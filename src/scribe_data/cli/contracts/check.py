@@ -88,6 +88,10 @@ def _get_contracts_by_language(contracts_dir: Path) -> dict[str, Path]:
         try:
             contract_language = get_language_from_iso(contract_file.stem)
         except ValueError:
+            print(
+                f"Warning: Skipping {contract_file.name}, as '{contract_file.stem}' "
+                "is not a supported ISO language code."
+            )
             continue
 
         contracts_by_language[contract_language.lower()] = contract_file

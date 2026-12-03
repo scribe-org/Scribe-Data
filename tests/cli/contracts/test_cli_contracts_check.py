@@ -229,6 +229,31 @@ def test_cli_contracts_rejects_directory_without_usable_contracts(
     assert "All languages have complete data contracts!" not in output
 
 
+def test_cli_contracts_warns_about_misnamed_contract(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A misnamed contract next to valid ones is skipped with a warning."""
+    contracts_dir = tmp_path / "contracts"
+    contracts_dir.mkdir()
+    for contract_name in ["en.yaml", "english.yaml"]:
+        (contracts_dir / contract_name).write_text(
+            "nouns:\n  numbers:\n    singular: singular\n", encoding="utf-8"
+        )
+    export_dir = tmp_path / "data"
+    english_dir = export_dir / "english"
+    english_dir.mkdir(parents=True)
+    (english_dir / "nouns.json").write_text(
+        json.dumps({"cat": {"singular": "cat"}}), encoding="utf-8"
+    )
+
+    check_contracts(contracts_dir=contracts_dir, output_dir=str(export_dir))
+
+    output = capsys.readouterr().out
+    assert "Warning: Skipping english.yaml" in output
+    assert "Skipping en.yaml" not in output
+    assert "All languages have complete data contracts!" in output
+
+
 @patch("scribe_data.cli.contracts.check.filter_contract_metadata")
 def test_cli_contracts_data_completeness_json_error(
     mock_filter_metadata: MagicMock,
