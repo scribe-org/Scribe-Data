@@ -4,9 +4,8 @@ Generate a Scribe-Data log file with total data from a get process.
 """
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from scribe_data.utils import DEFAULT_JSON_EXPORT_DIR, DEFAULT_LOG_FILES_EXPORT_DIR
 
@@ -76,7 +75,7 @@ def generate_log_file(
 
     # MARK: Save Log
 
-    log_timestamp = datetime.now(tz=ZoneInfo("UTC"))
+    log_timestamp = datetime.now(tz=UTC)
     log_timestamp = log_timestamp.strftime("%Y%m%d%H%M%S")
     log_type_identifier = "data_type_fields" if include_fields else "data_types"
     log_file_name = f"scribe_data_log_file_{log_type_identifier}_{log_timestamp}.json"
