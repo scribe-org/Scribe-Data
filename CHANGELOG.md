@@ -10,10 +10,13 @@ Scribe-Data tries to follow [semantic versioning](https://semver.org/), a MAJOR.
 
 Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
-## Unreleased
+## [Upcoming] Scribe-Data v6.2.0
 
 ### 🐞 Bug Fixes
 
+- All data contracts were updated to the latest available data forms for Wikidata lexemes ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).
+- Wikidata lexeme queries were updated given the updates to the data contracts ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).
+- `check_contracts` now validates exports against the directory supplied with `--contracts-dir` ([#737](https://github.com/scribe-org/Scribe-Data/issues/737)).
 - `generate_log_file` now writes UTC timestamps on systems without a time zone database.
 
 ### ✅ Tests

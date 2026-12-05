@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from scribe_data.cli.contracts.check import (
+    DATA_CONTRACTS_DIR,
     check_contract_data_completeness,
     check_contracts,
     print_missing_forms,
@@ -84,7 +85,10 @@ def test_cli_contracts_with_dir(
 
     check_contracts(output_dir=str(mock_export_dir))
 
-    mock_check.assert_called_once_with(mock_export_dir)
+    mock_check.assert_called_once()
+    args, kwargs = mock_check.call_args
+    assert args == (mock_export_dir,)
+    assert kwargs["contracts_by_language"]["english"] == DATA_CONTRACTS_DIR / "en.yaml"
     mock_print.assert_called_once_with({})
 
 
@@ -124,19 +128,141 @@ def test_cli_contracts_nonexistent_dir(mock_path: MagicMock) -> None:
     assert "does not exist" in mock_print.call_args[0][0]
 
 
-@patch("scribe_data.cli.contracts.check.data_contracts_langs", ["English"])
-@patch("scribe_data.cli.contracts.check.get_language_iso")
+@pytest.mark.parametrize(
+    ("command", "contracts_option"),
+    [("check_contracts", "--contracts-dir"), ("cc", "-cd")],
+)
+def test_cli_contracts_uses_custom_directory(
+    command: str,
+    contracts_option: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """An export satisfying a custom contract passes the check."""
+    from scribe_data.cli.main import main
+
+    contracts_dir = tmp_path / "contracts"
+    contracts_dir.mkdir()
+    (contracts_dir / "en.yaml").write_text(
+        "nouns:\n  numbers:\n    singular: singular\n", encoding="utf-8"
+    )
+    export_dir = tmp_path / "data"
+    english_dir = export_dir / "english"
+    english_dir.mkdir(parents=True)
+    (english_dir / "nouns.json").write_text(
+        json.dumps({"cat": {"singular": "cat"}}), encoding="utf-8"
+    )
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        ["scribe-data", command, contracts_option, "contracts", "--output-dir", "data"],
+    )
+    main()
+
+    assert "All languages have complete data contracts!" in capsys.readouterr().out
+
+
+def test_cli_contracts_reports_missing_custom_form(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A custom contract can validate a language with no bundled contract."""
+    contracts_dir = tmp_path / "contracts"
+    contracts_dir.mkdir()
+    (contracts_dir / "da.yaml").write_text(
+        "nouns:\n  numbers:\n    plural: plural\n", encoding="utf-8"
+    )
+    export_dir = tmp_path / "data"
+    danish_dir = export_dir / "danish"
+    danish_dir.mkdir(parents=True)
+    (danish_dir / "nouns.json").write_text(
+        json.dumps({"kat": {"singular": "kat"}}), encoding="utf-8"
+    )
+
+    with pytest.raises(SystemExit) as exc_info:
+        check_contracts(contracts_dir=contracts_dir, output_dir=str(export_dir))
+
+    assert exc_info.value.code == 1
+    assert "Danish:\n  Nouns:\n    - plural" in capsys.readouterr().out
+
+
+def test_cli_contracts_rejects_missing_custom_directory(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The check fails if the requested contracts directory does not exist."""
+    contracts_dir = tmp_path / "missing"
+
+    with pytest.raises(SystemExit) as exc_info:
+        check_contracts(contracts_dir=str(contracts_dir), output_dir=str(tmp_path))
+
+    assert exc_info.value.code == 1
+    assert (
+        f"Contracts directory {contracts_dir} does not exist" in capsys.readouterr().out
+    )
+
+
+@pytest.mark.parametrize(
+    "contract_name", [None, "english.yaml"], ids=["empty", "misnamed"]
+)
+def test_cli_contracts_rejects_directory_without_usable_contracts(
+    contract_name: str | None,
+    tmp_path: Path,
+    mock_export_dir: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """An empty directory or a folder with only misnamed contracts fails the check."""
+    contracts_dir = tmp_path / "contracts"
+    contracts_dir.mkdir()
+    if contract_name is not None:
+        (contracts_dir / contract_name).write_text(
+            "nouns:\n  numbers:\n    singular: singular\n", encoding="utf-8"
+        )
+
+    with pytest.raises(SystemExit) as exc_info:
+        check_contracts(contracts_dir=contracts_dir, output_dir=str(mock_export_dir))
+
+    assert exc_info.value.code == 1
+    output = capsys.readouterr().out
+    assert f"No usable contracts found in {contracts_dir}" in output
+    assert "en.yaml" in output
+    assert "All languages have complete data contracts!" not in output
+
+
+def test_cli_contracts_warns_about_misnamed_contract(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A misnamed contract next to valid ones is skipped with a warning."""
+    contracts_dir = tmp_path / "contracts"
+    contracts_dir.mkdir()
+    for contract_name in ["en.yaml", "english.yaml"]:
+        (contracts_dir / contract_name).write_text(
+            "nouns:\n  numbers:\n    singular: singular\n", encoding="utf-8"
+        )
+    export_dir = tmp_path / "data"
+    english_dir = export_dir / "english"
+    english_dir.mkdir(parents=True)
+    (english_dir / "nouns.json").write_text(
+        json.dumps({"cat": {"singular": "cat"}}), encoding="utf-8"
+    )
+
+    check_contracts(contracts_dir=contracts_dir, output_dir=str(export_dir))
+
+    output = capsys.readouterr().out
+    assert "Warning: Skipping english.yaml" in output
+    assert "Skipping en.yaml" not in output
+    assert "All languages have complete data contracts!" in output
+
+
 @patch("scribe_data.cli.contracts.check.filter_contract_metadata")
 def test_cli_contracts_data_completeness_json_error(
     mock_filter_metadata: MagicMock,
-    mock_get_iso: MagicMock,
     mock_export_dir: Path,
     mock_contract_metadata: dict[str, Any],
 ) -> None:
     """
     Test handling of JSON errors in data files.
     """
-    mock_get_iso.return_value = "en"
     mock_filter_metadata.return_value = mock_contract_metadata
 
     # Execute with patched open to cause JSON error.
@@ -144,25 +270,21 @@ def test_cli_contracts_data_completeness_json_error(
         mock_exists.return_value = True  # make paths exist
         with patch("builtins.open", side_effect=json.JSONDecodeError("Error", "", 0)):
             with patch("builtins.print") as mock_print:
-                check_contract_data_completeness(mock_export_dir)
+                check_contract_data_completeness(mock_export_dir, language="english")
 
                 mock_print.assert_called()
                 assert "Error reading" in mock_print.call_args[0][0]
 
 
-@patch("scribe_data.cli.contracts.check.data_contracts_langs", ["English", "Spanish"])
-@patch("scribe_data.cli.contracts.check.get_language_iso")
 @patch("scribe_data.cli.contracts.check.filter_contract_metadata")
 def test_cli_contracts_data_completeness_missing_forms(
     mock_filter_metadata: MagicMock,
-    mock_get_iso: MagicMock,
     mock_export_dir: Path,
     mock_contract_metadata: dict[str, Any],
 ) -> None:
     """
     Test that forms in the contract that are missing from the exported data are reported.
     """
-    mock_get_iso.side_effect = lambda lang: {"english": "en", "spanish": "es"}[lang]
     mock_filter_metadata.return_value = mock_contract_metadata
 
     with patch("builtins.print"):
