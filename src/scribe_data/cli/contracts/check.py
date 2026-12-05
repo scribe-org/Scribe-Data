@@ -47,7 +47,7 @@ def check_contracts(
         )
         sys.exit(1)
 
-    contracts_by_language = _get_contracts_by_language(contracts_path)
+    contracts_by_language = _get_contracts_by_language(contracts_dir=contracts_path)
     if not contracts_by_language:
         print(
             f"Error: No usable contracts found in {contracts_path}. "
@@ -56,7 +56,7 @@ def check_contracts(
         sys.exit(1)
 
     missing_forms = check_contract_data_completeness(
-        export_dir, contracts_by_language=contracts_by_language
+        export_dir=export_dir, contracts_by_language=contracts_by_language
     )
     print_missing_forms(missing_forms)
     if missing_forms:
@@ -102,7 +102,6 @@ def _get_contracts_by_language(contracts_dir: Path) -> dict[str, Path]:
 def check_contract_data_completeness(
     export_dir: Path,
     language: str | None = None,
-    *,
     contracts_by_language: dict[str, Path] | None = None,
 ) -> dict[str, dict[str, list[str]]]:
     """
