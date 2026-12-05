@@ -56,7 +56,7 @@ def check_contracts(
         sys.exit(1)
 
     missing_forms = check_contract_data_completeness(
-        export_dir=export_dir, contracts_by_language=contracts_by_language
+        export_dir, contracts_by_language=contracts_by_language
     )
     print_missing_forms(missing_forms)
     if missing_forms:
