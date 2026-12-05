@@ -44,7 +44,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "setuptools>=84.2.1",
-    "ty>=1.0.0",
+    "ty>=1.2.0",
 ]
 docs = [
     # Keep docs dependencies formatted in this way with ruff to allow for upgrades via VS Code extension.

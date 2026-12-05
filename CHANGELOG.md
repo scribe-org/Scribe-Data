@@ -23,6 +23,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 - Added test coverage for data type and field counts in `generate_log_file` ([#715](https://github.com/scribe-org/Scribe-Data/issues/715)).
 
+### ⬆️ Dependencies
+
+- All development dependencies were updated.
+
 ## Scribe-Data v6.1.1
 
 ### 🐞 Bug Fixes
