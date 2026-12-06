@@ -21,7 +21,25 @@ from scribe_data.utils import (
 def _resolve_json_input_path(
     input_path: Path | None, language: str, data_type: str
 ) -> Path:
-    """Resolve an explicit JSON file or find it in the export directory."""
+    """
+    Resolve an explicit JSON file or find it in the export directory.
+
+    Parameters
+    ----------
+    input_path : Path | None
+        The input path that JSON files should be loaded from.
+
+    language : str
+        The language that files are being converted for.
+
+    data_type : str
+        The data type for which a file should be converted.
+
+    Returns
+    -------
+    Path
+        The input path for CSV or TSV conversion.
+    """
     if input_path is not None and not input_path.is_dir():
         return input_path
 
