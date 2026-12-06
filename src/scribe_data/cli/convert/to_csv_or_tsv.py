@@ -18,10 +18,21 @@ from scribe_data.utils import (
 # MARK: CSV or TSV
 
 
+def _resolve_json_input_path(
+    input_path: Path | None, language: str, data_type: str
+) -> Path:
+    """Resolve an explicit JSON file or find it in the export directory."""
+    if input_path is not None and not input_path.is_dir():
+        return input_path
+
+    export_dir = input_path or DEFAULT_JSON_EXPORT_DIR
+    return export_dir / language.lower() / f"{data_type}.json"
+
+
 def convert_to_csv_or_tsv(
     language: str,
     data_types: str | list[str],
-    input_path: Path,
+    input_path: Path | None,
     output_dir: Path,
     output_type: str,
     overwrite: bool = False,
@@ -38,8 +49,8 @@ def convert_to_csv_or_tsv(
     data_types : str | list[str]
         The data type of the file to convert.
 
-    input_path : Path
-        The input JSON file path.
+    input_path : Path or None
+        JSON file or export directory. If None, use the default JSON export directory.
 
     output_dir : Path
         The output directory path for results.
@@ -63,13 +74,8 @@ def convert_to_csv_or_tsv(
 
     data_types = [data_types] if isinstance(data_types, str) else data_types
 
-    # Modify input file path to use the provided input_file or default JSON export path.
-    input_file_path = (
-        input_path
-        or DEFAULT_JSON_EXPORT_DIR / language.lower() / f"{data_types[0]}.json"
-    )
-
     for dtype in data_types:
+        input_file_path = _resolve_json_input_path(input_path, language, dtype)
         if not input_file_path.exists():
             print(f"No data found for {dtype} conversion at '{input_file_path}'.")
             continue
