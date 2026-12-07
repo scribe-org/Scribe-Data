@@ -14,6 +14,60 @@ from scribe_data.cli.convert.wrapper import convert_wrapper
 # MARK: Wrapper
 
 
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+def test_convert_wrapper_csv_or_tsv_uses_default_file_for_each_data_type(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output_type: str, delimiter: str
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    input_dir = tmp_path / "scribe_data_json_export" / "english"
+    input_dir.mkdir(parents=True)
+    (input_dir / "nouns.json").write_text('{"L1":{"plural":"cats"}}', encoding="utf-8")
+    (input_dir / "verbs.json").write_text('{"L2":{"past":"walked"}}', encoding="utf-8")
+
+    convert_wrapper(
+        languages=["english"],
+        data_types=["nouns", "verbs"],
+        input_path=None,
+        output_dir=None,
+        output_type=output_type,
+    )
+
+    output_dir = tmp_path / f"scribe_data_{output_type}_export" / "english"
+    assert (output_dir / f"nouns.{output_type}").read_text(encoding="utf-8") == (
+        f"noun{delimiter}plural\nL1{delimiter}cats\n"
+    )
+    assert (output_dir / f"verbs.{output_type}").read_text(encoding="utf-8") == (
+        f"verb{delimiter}past\nL2{delimiter}walked\n"
+    )
+
+
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+def test_convert_wrapper_csv_or_tsv_uses_explicit_input_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output_type: str, delimiter: str
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    default_dir = tmp_path / "scribe_data_json_export" / "english"
+    default_dir.mkdir(parents=True)
+    (default_dir / "verbs.json").write_text(
+        '{"L1":{"past":"walked"}}', encoding="utf-8"
+    )
+    input_file = tmp_path / "custom.json"
+    input_file.write_text('{"L2":{"past":"ran"}}', encoding="utf-8")
+
+    convert_wrapper(
+        languages=["english"],
+        data_types=["verbs"],
+        input_path=input_file,
+        output_dir=None,
+        output_type=output_type,
+    )
+
+    output_dir = tmp_path / f"scribe_data_{output_type}_export" / "english"
+    assert (output_dir / f"verbs.{output_type}").read_text(encoding="utf-8") == (
+        f"verb{delimiter}past\nL2{delimiter}ran\n"
+    )
+
+
 class TestCLIConvertWrapper(unittest.TestCase):
     @pytest.fixture(autouse=True)
     def _setup_fixtures(self, tmp_path):
