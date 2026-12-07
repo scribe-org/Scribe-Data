@@ -23,6 +23,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 ### ✅ Tests
 
 - Added test coverage for data type and field counts in `generate_log_file` ([#715](https://github.com/scribe-org/Scribe-Data/issues/715)).
+- Added test coverage for `check_data_type_folders` and `check_project_structure` in `check/check_project_structure.py` ([#747](https://github.com/scribe-org/Scribe-Data/issues/747)).
 
 ### ⬆️ Dependencies
 
