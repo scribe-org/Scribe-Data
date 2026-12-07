@@ -23,6 +23,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 ### ✅ Tests
 
 - Added test coverage for data type and field counts in `generate_log_file` ([#715](https://github.com/scribe-org/Scribe-Data/issues/715)).
+- Added test coverage for generating emoji keywords in `process_unicode` ([#745](https://github.com/scribe-org/Scribe-Data/issues/745)).
 
 ### ⬆️ Dependencies
 
