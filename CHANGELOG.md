@@ -22,6 +22,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ### ✅ Tests
 
+- Added tests for the Wikidata lexeme forms audit report and the fallback query when there are no matches ([#743](https://github.com/scribe-org/Scribe-Data/issues/743)).
 - Added test coverage for data type and field counts in `generate_log_file` ([#715](https://github.com/scribe-org/Scribe-Data/issues/715)).
 
 ### ⬆️ Dependencies
