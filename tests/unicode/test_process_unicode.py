@@ -152,17 +152,23 @@ def test_gen_emoji_lexicon_skips_ignored_emoji(
 # MARK: Sorting and Limit
 
 
+@patch(f"{MODULE}.csv")
 @patch(f"{MODULE}.json")
 def test_gen_emoji_lexicon_sorts_by_rank_with_unranked_last(
-    mock_json: MagicMock, fake_pyicu: MagicMock
+    mock_json: MagicMock, mock_csv: MagicMock, fake_pyicu: MagicMock
 ) -> None:
+    # "🫠" is left out of the ranking so it has no rank.
+    mock_csv.DictReader.return_value = [
+        {"Emoji": "🐱", "Rank": "1"},
+        {"Emoji": "😂", "Rank": "2"},
+    ]
     mock_json.load.side_effect = cldr_data(
-        {"🫠": ["face"], "🐱": ["face"], "😂": ["face"]}
+        {"🫠": ["face"], "😂": ["face"], "🐱": ["face"]}
     )
 
     result = gen_emoji_lexicon("english", 3)
 
-    assert emojis_for(result, "face") == ["😂", "🐱", "🫠"]
+    assert emojis_for(result, "face") == ["🐱", "😂", "🫠"]
 
 
 @pytest.mark.parametrize(
