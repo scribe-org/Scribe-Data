@@ -174,22 +174,16 @@ def convert_to_csv_or_tsv(
                                         writer.writerow(row)
 
                             else:
+                                source_columns = list(data[first_key][0])
+                                header = [dtype[:-1], *source_columns]
                                 if identifier_case == "snake":
-                                    columns = [camel_to_snake(dtype[:-1])] + [
-                                        camel_to_snake(col)
-                                        for col in data[first_key][0].keys()
-                                    ]
-
-                                else:
-                                    columns = [dtype[:-1]] + list(
-                                        data[first_key][0].keys()
-                                    )
-                                writer.writerow(columns)
+                                    header = [camel_to_snake(col) for col in header]
+                                writer.writerow(header)
 
                                 for key, value in data.items():
                                     for item in value:
                                         row = [key] + [
-                                            item.get(col, "") for col in columns[1:]
+                                            item.get(col, "") for col in source_columns
                                         ]
                                         writer.writerow(row)
 
