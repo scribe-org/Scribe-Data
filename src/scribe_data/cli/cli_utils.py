@@ -110,19 +110,19 @@ def print_formatted_data(data: dict | list, data_type: str) -> None:
 
 
 def validate_languages_and_data_types(
-    languages: list[str] | bool | None,
-    data_types: list[str] | bool | None,
+    languages: list[str] | str | bool | None,
+    data_types: list[str] | str | bool | None,
 ) -> bool:
     """
     Validate that the language and data type QIDs are not None.
 
     Parameters
     ----------
-    languages : list
-        The languages to validate.
+    languages : list or str
+        The languages to validate. A single language can be passed as a string.
 
-    data_types : list
-        The data types to validate.
+    data_types : list or str
+        The data types to validate. A single data type can be passed as a string.
 
     Returns
     -------
@@ -185,6 +185,13 @@ def validate_languages_and_data_types(
             else ""
         )
         return f"Invalid {item_type} '{item}'.{closest_match_str}"
+
+    # Commands like list and total pass a single value as a string.
+    if isinstance(languages, str):
+        languages = [languages]
+
+    if isinstance(data_types, str):
+        data_types = [data_types]
 
     errors = []
 
