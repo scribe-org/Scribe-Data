@@ -109,38 +109,19 @@ def print_formatted_data(data: dict | list, data_type: str) -> None:
 # MARK: Validate
 
 
-def _wrap_string_in_list(
-    values: list[str] | str | bool | None,
-) -> list[str] | bool | None:
-    """
-    Wrap a single string in a list so that it can be validated like a list of values.
-
-    Parameters
-    ----------
-    values : list[str] | str | bool | None
-        The values to wrap.
-
-    Returns
-    -------
-    list[str] | bool | None
-        The values, with a single string wrapped in a list.
-    """
-    return [values] if isinstance(values, str) else values
-
-
 def validate_languages_and_data_types(
-    languages: list[str] | str | bool | None,
-    data_types: list[str] | str | bool | None,
+    languages: str | list[str] | bool | None,
+    data_types: str | list[str] | bool | None,
 ) -> bool:
     """
     Validate that the language and data type QIDs are not None.
 
     Parameters
     ----------
-    languages : list or str
+    languages : str or list or bool or None
         The languages to validate. A single language can be passed as a string.
 
-    data_types : list or str
+    data_types : str or list or bool or None
         The data types to validate. A single data type can be passed as a string.
 
     Returns
@@ -206,8 +187,8 @@ def validate_languages_and_data_types(
         return f"Invalid {item_type} '{item}'.{closest_match_str}"
 
     # Commands like list and total pass a single value as a string.
-    languages = _wrap_string_in_list(languages)
-    data_types = _wrap_string_in_list(data_types)
+    languages = [languages] if isinstance(languages, str) else languages
+    data_types = [data_types] if isinstance(data_types, str) else data_types
 
     errors = []
 

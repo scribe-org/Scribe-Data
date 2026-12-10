@@ -83,7 +83,7 @@
     "functions": [
       {
         "name": "validate_languages_and_data_types",
-        "complexity": 38
+        "complexity": 40
       },
       {
         "name": "print_formatted_data",
@@ -97,7 +97,7 @@
     "functions": [
       {
         "name": "check_contract_data_completeness",
-        "complexity": 39
+        "complexity": 38
       }
     ]
   },
@@ -121,7 +121,7 @@
     "functions": [
       {
         "name": "convert_to_csv_or_tsv",
-        "complexity": 109
+        "complexity": 108
       }
     ]
   },
