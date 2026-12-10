@@ -188,19 +188,6 @@ def test_list_of_records_preserves_values(
 ) -> None:
     """
     Verify that changing a column header does not change the JSON key used for values.
-
-    Parameters
-    ----------
-    tmp_path : Path
-        Temporary directory for the input and converted file.
-    output_type : str
-        Output format to exercise.
-    delimiter : str
-        Delimiter used to read back the converted file.
-    identifier_case : str
-        Requested output header format.
-    column : str
-        Expected column header for the requested format.
     """
     input_path = tmp_path / "input.json"
     input_path.write_text(
