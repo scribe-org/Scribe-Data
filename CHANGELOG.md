@@ -20,6 +20,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 - Wikidata lexeme queries were updated given the updates to the data contracts ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).
 - `check_contracts` now validates exports against the directory supplied with `--contracts-dir` ([#737](https://github.com/scribe-org/Scribe-Data/issues/737)).
 - `generate_log_file` now writes UTC timestamps on systems without a time zone database.
+- The `list` and `total` commands now accept a single language or data type instead of checking it one character at a time ([#756](https://github.com/scribe-org/Scribe-Data/issues/756)).
 
 ### ✅ Tests
 
