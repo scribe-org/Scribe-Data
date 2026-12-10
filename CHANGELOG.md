@@ -14,6 +14,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ### 🐞 Bug Fixes
 
+- CSV and TSV conversion preserves values in lists of records when `--identifier-case snake` is used.
 - CSV and TSV conversion now finds JSON files in the default export directory when `--input-file` is omitted ([#741](https://github.com/scribe-org/Scribe-Data/issues/741)).
 - All data contracts were updated to the latest available data forms for Wikidata lexemes ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).
 - Wikidata lexeme queries were updated given the updates to the data contracts ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).

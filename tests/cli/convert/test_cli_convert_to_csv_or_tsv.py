@@ -3,7 +3,10 @@
 Tests for the CLI convert functionality.
 """
 
+import csv
+import json
 import unittest
+from pathlib import Path
 
 import pytest
 
@@ -174,3 +177,39 @@ class TestCLIConvertToCSVorTSV(unittest.TestCase):
         output_file = output_dir / "English" / "emoji-keywords.tsv"
         actual_content = output_file.read_text(encoding="utf-8")
         assert actual_content == expected_tsv_output
+
+
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+@pytest.mark.parametrize(
+    ("identifier_case", "column"), [("snake", "form_label"), ("camel", "formLabel")]
+)
+def test_list_of_records_preserves_values(
+    tmp_path: Path, output_type: str, delimiter: str, identifier_case: str, column: str
+) -> None:
+    """
+    Verify that changing a column header does not change the JSON key used for values.
+    """
+    input_path = tmp_path / "input.json"
+    input_path.write_text(
+        json.dumps({"run": [{"formLabel": "infinitive"}, {"formLabel": "base"}]}),
+        encoding="utf-8",
+    )
+    output_dir = tmp_path / "output"
+
+    convert_to_csv_or_tsv(
+        language="English",
+        data_types="verbs",
+        input_path=input_path,
+        output_dir=output_dir,
+        output_type=output_type,
+        identifier_case=identifier_case,
+    )
+
+    with (output_dir / "English" / f"verbs.{output_type}").open(
+        encoding="utf-8", newline=""
+    ) as output_file:
+        assert list(csv.reader(output_file, delimiter=delimiter)) == [
+            ["verb", column],
+            ["run", "infinitive"],
+            ["run", "base"],
+        ]
