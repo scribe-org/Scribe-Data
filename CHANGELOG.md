@@ -22,6 +22,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 - `generate_wd_lexeme_queries` now reads contracts from the directory supplied with `--contracts-dir` and accepts a custom `--output-dir` ([#758](https://github.com/scribe-org/Scribe-Data/issues/758)).
 - `generate_log_file` now writes UTC timestamps on systems without a time zone database.
 - The `list` and `total` commands now accept a single language or data type instead of checking it one character at a time ([#756](https://github.com/scribe-org/Scribe-Data/issues/756)).
+- An alert is shown to the user when there is no query for a language and data type combination.
 
 ### ✅ Tests
 

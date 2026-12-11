@@ -171,6 +171,15 @@ def query_data(
     }
     queries_to_run = sorted(queries_to_run)
 
+    if not queries_to_run:
+        no_queries_found_error = (
+            "There were no queries found for the passed language(s) and data type(s)."
+            f"\nLanguage(s) passed: {','.join(languages)}"
+            f"\nData type(s) passed: {','.join(data_types)}"
+            f"\nPlease check the {queries_dir} to confirm that the desired queries exist."
+        )
+        raise ValueError(no_queries_found_error)
+
     # MARK: Run Queries
 
     for q in tqdm(

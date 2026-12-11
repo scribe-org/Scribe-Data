@@ -36,22 +36,22 @@ verbs:
           tenseForms:
             1:
               label: ich
-              value: indicativePresentFirstPersonSingular
+              value: indicativeActivePresentFirstPersonSingular
             2:
               label: du
-              value: indicativePresentSecondPersonSingular
+              value: indicativeActivePresentSecondPersonSingular
             3:
               label: er/sie/es
-              value: indicativePresentThirdPersonSingular
+              value: indicativeActivePresentThirdPersonSingular
             4:
               label: wir
-              value: indicativePresentFirstPersonPlural
+              value: indicativeActivePresentFirstPersonPlural
             5:
               label: ihr
-              value: indicativePresentSecondPersonPlural
+              value: indicativeActivePresentSecondPersonPlural
             6:
               label: sie/Sie
-              value: indicativePresentThirdPersonPlural
+              value: indicativeActivePresentThirdPersonPlural
 
     2:
       sectionTitle: Preterite
@@ -61,22 +61,22 @@ verbs:
           tenseForms:
             1:
               label: ich
-              value: indicativePreteriteFirstPersonSingular
+              value: indicativeActivePreteriteFirstPersonSingular
             2:
               label: du
-              value: indicativePreteriteSecondPersonSingular
+              value: indicativeActivePreteriteSecondPersonSingular
             3:
               label: er/sie/es
-              value: indicativePreteriteThirdPersonSingular
+              value: indicativeActivePreteriteThirdPersonSingular
             4:
               label: wir
-              value: indicativePreteriteFirstPersonPlural
+              value: indicativeActivePreteriteFirstPersonPlural
             5:
               label: ihr
-              value: indicativePreteriteSecondPersonPlural
+              value: indicativeActivePreteriteSecondPersonPlural
             6:
               label: sie/Sie
-              value: indicativePreteriteThirdPersonPlural
+              value: indicativeActivePreteriteThirdPersonPlural
 
     3:
       sectionTitle: Perfekt
@@ -86,22 +86,22 @@ verbs:
           tenseForms:
             1:
               label: ich
-              value: "{indicativePresentFirstPersonSingular auxiliaryVerb} pastParticiple"
+              value: "{indicativeActivePresentFirstPersonSingular auxiliaryVerb} pastParticiple"
             2:
               label: du
-              value: "{indicativePresentSecondPersonSingular auxiliaryVerb} pastParticiple"
+              value: "{indicativeActivePresentSecondPersonSingular auxiliaryVerb} pastParticiple"
             3:
               label: er/sie/es
-              value: "{indicativePresentThirdPersonSingular auxiliaryVerb} pastParticiple"
+              value: "{indicativeActivePresentThirdPersonSingular auxiliaryVerb} pastParticiple"
             4:
               label: wir
-              value: "{indicativePresentFirstPersonPlural auxiliaryVerb} pastParticiple"
+              value: "{indicativeActivePresentFirstPersonPlural auxiliaryVerb} pastParticiple"
             5:
               label: ihr
-              value: "{indicativePresentSecondPersonPlural auxiliaryVerb} pastParticiple"
+              value: "{indicativeActivePresentSecondPersonPlural auxiliaryVerb} pastParticiple"
             6:
               label: sie/Sie
-              value: "{indicativePresentThirdPersonPlural auxiliaryVerb} pastParticiple"
+              value: "{indicativeActivePresentThirdPersonPlural auxiliaryVerb} pastParticiple"
 
 # MARK: Translations
 

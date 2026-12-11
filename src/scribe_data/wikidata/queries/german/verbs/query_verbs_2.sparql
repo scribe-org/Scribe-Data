@@ -12,12 +12,12 @@ SELECT
   (replace(str(?lexeme), "http://www.wikidata.org/entity/", "") AS ?lexemeID)
   ?lastModified
   ?verb
-  ?indicativePresentFirstPersonSingular
-  ?indicativePresentFirstPersonPlural
-  ?indicativePresentSecondPersonSingular
-  ?indicativePresentSecondPersonPlural
-  ?indicativePresentThirdPersonSingular
-  ?indicativePresentThirdPersonPlural
+  ?indicativeActivePresentFirstPersonSingular
+  ?indicativeActivePresentFirstPersonPlural
+  ?indicativeActivePresentSecondPersonSingular
+  ?indicativeActivePresentSecondPersonPlural
+  ?indicativeActivePresentThirdPersonSingular
+  ?indicativeActivePresentThirdPersonPlural
 
 WHERE {
   ?lexeme dct:language wd:Q188;
@@ -26,38 +26,38 @@ WHERE {
     schema:dateModified ?lastModified.
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?indPreFirPerSinForm.
-    ?indPreFirPerSinForm ontolex:representation ?indicativePresentFirstPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q192613, wd:Q21714344, wd:Q110786.
+    ?lexeme ontolex:lexicalForm ?indActPreFirPerSinForm.
+    ?indActPreFirPerSinForm ontolex:representation ?indicativeActivePresentFirstPersonSingular;
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1317831, wd:Q192613, wd:Q21714344, wd:Q110786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?indPreFirPerPluForm.
-    ?indPreFirPerPluForm ontolex:representation ?indicativePresentFirstPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q192613, wd:Q21714344, wd:Q146786.
+    ?lexeme ontolex:lexicalForm ?indActPreFirPerPluForm.
+    ?indActPreFirPerPluForm ontolex:representation ?indicativeActivePresentFirstPersonPlural;
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1317831, wd:Q192613, wd:Q21714344, wd:Q146786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?indPreSecPerSinForm.
-    ?indPreSecPerSinForm ontolex:representation ?indicativePresentSecondPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q192613, wd:Q51929049, wd:Q110786.
+    ?lexeme ontolex:lexicalForm ?indActPreSecPerSinForm.
+    ?indActPreSecPerSinForm ontolex:representation ?indicativeActivePresentSecondPersonSingular;
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1317831, wd:Q192613, wd:Q51929049, wd:Q110786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?indPreSecPerPluForm.
-    ?indPreSecPerPluForm ontolex:representation ?indicativePresentSecondPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q192613, wd:Q51929049, wd:Q146786.
+    ?lexeme ontolex:lexicalForm ?indActPreSecPerPluForm.
+    ?indActPreSecPerPluForm ontolex:representation ?indicativeActivePresentSecondPersonPlural;
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1317831, wd:Q192613, wd:Q51929049, wd:Q146786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?indPreThiPerSinForm.
-    ?indPreThiPerSinForm ontolex:representation ?indicativePresentThirdPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q192613, wd:Q51929074, wd:Q110786.
+    ?lexeme ontolex:lexicalForm ?indActPreThiPerSinForm.
+    ?indActPreThiPerSinForm ontolex:representation ?indicativeActivePresentThirdPersonSingular;
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1317831, wd:Q192613, wd:Q51929074, wd:Q110786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?indPreThiPerPluForm.
-    ?indPreThiPerPluForm ontolex:representation ?indicativePresentThirdPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q192613, wd:Q51929074, wd:Q146786.
+    ?lexeme ontolex:lexicalForm ?indActPreThiPerPluForm.
+    ?indActPreThiPerPluForm ontolex:representation ?indicativeActivePresentThirdPersonPlural;
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1317831, wd:Q192613, wd:Q51929074, wd:Q146786.
   }
 }
