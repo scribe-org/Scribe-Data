@@ -158,22 +158,14 @@
     qid: Q682111
 
   2:
-    label: Passive
-    qid: Q1194697
-
-  3:
-    label: Active
-    qid: Q1317831
-
-  4:
     label: Imperative
     qid: Q22716
 
-  5:
+  3:
     label: Performative
     qid: Q124351233
 
-  6:
+  4:
     label: Conditional
     qid: Q625581
 
