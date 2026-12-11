@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scribe-data"
-version = "6.1.1"
+version = "6.2.0"
 description = "Wikidata and Wiktionary language data extraction"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -25,7 +25,7 @@ classifiers = [
 
 dependencies = [
     "emoji==2.16.0",
-    "mwparserfromhell==0.7.2",
+    "mwparserfromhell==0.7.3",
     "orjson==3.13.0",
     "packaging==26.4",
     "pyyaml==6.0.4",
@@ -39,12 +39,12 @@ dependencies = [
 [dependency-groups]
 dev = [
     "complexipy>=9.0.0",
-    "prek>=0.6.0",
+    "prek>=0.6.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
     "setuptools>=84.2.1",
-    "ty>=1.2.0",
+    "ty>=1.4.0",
 ]
 docs = [
     # Keep docs dependencies formatted in this way with ruff to allow for upgrades via VS Code extension.
