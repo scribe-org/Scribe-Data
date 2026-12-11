@@ -31,8 +31,8 @@ from scribe_data.utils import (
 def generate_wikidata_lexeme_queries(
     language: str | None = None,
     data_type: str | None = None,
-    contracts_dir: Path | None = DATA_CONTRACTS_DIR,
-    output_dir: Path | None = WIKIDATA_QUERIES_DIR,
+    contracts_dir: str | Path = DATA_CONTRACTS_DIR,
+    output_dir: str | Path | None = WIKIDATA_QUERIES_DIR,
     overwrite: bool = False,
 ) -> str | None:
     """
@@ -46,10 +46,10 @@ def generate_wikidata_lexeme_queries(
     data_type : str | None, optional
         The type of data to generate queries for (e.g. 'nouns', 'verbs').
 
-    contracts_dir : Path, optional, default=DATA_CONTRACTS_DIR
+    contracts_dir : str or Path, optional, default=DATA_CONTRACTS_DIR
         Directory containing the contracts to generate queries from.
 
-    output_dir : Path, optional, default=WIKIDATA_QUERIES_DIR
+    output_dir : str or Path, optional, default=WIKIDATA_QUERIES_DIR
         The directory to save the downloaded file.
 
     overwrite : bool
@@ -68,6 +68,8 @@ def generate_wikidata_lexeme_queries(
     """
     # MARK: Resolve Arguments
 
+    contracts_dir = Path(contracts_dir)
+
     if language:
         language_isos = [get_language_iso(language=language)]
 
@@ -75,7 +77,7 @@ def generate_wikidata_lexeme_queries(
         language_isos = sorted(
             [
                 f.stem
-                for f in DATA_CONTRACTS_DIR.iterdir()
+                for f in contracts_dir.iterdir()
                 if f.is_file() and str(f).endswith(".yaml")
             ]
         )
@@ -87,8 +89,7 @@ def generate_wikidata_lexeme_queries(
     # Filter for those data types that we get from Wikidata and thus have a QID.
     all_data_types = [dt for dt in data_type_metadata.keys() if data_type_metadata[dt]]
 
-    if not output_dir:
-        output_dir = WIKIDATA_QUERIES_DIR
+    output_dir = Path(output_dir or WIKIDATA_QUERIES_DIR)
 
     if os.path.isdir(output_dir):
         if overwrite:
@@ -119,7 +120,7 @@ def generate_wikidata_lexeme_queries(
     for lang_iso in language_isos:
         contract_values_dict = {}
 
-        with open(DATA_CONTRACTS_DIR / f"{lang_iso}.yaml", "r") as file:
+        with open(contracts_dir / f"{lang_iso}.yaml", "r") as file:
             contract_text = yaml.safe_load(file)
 
         if data_type:
