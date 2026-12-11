@@ -103,6 +103,31 @@ verbs:
               label: loro
               value: indicativeImperfectThirdPersonPlural
 
+    4:
+      sectionTitle: Futuro
+      tenses:
+        1:
+          tenseTitle: Futuro
+          tenseForms:
+            1:
+              label: io
+              value: indicativeSimpleFutureFirstPersonSingular
+            2:
+              label: tu
+              value: indicativeSimpleFutureSecondPersonSingular
+            3:
+              label: lei/lui
+              value: indicativeSimpleFutureThirdPersonSingular
+            4:
+              label: noi
+              value: indicativeSimpleFutureFirstPersonPlural
+            5:
+              label: voi
+              value: indicativeSimpleFutureSecondPersonPlural
+            6:
+              label: loro
+              value: indicativeSimpleFutureThirdPersonPlural
+
 # MARK: Translations
 
 # Map of interface titles to display for the Translate command.

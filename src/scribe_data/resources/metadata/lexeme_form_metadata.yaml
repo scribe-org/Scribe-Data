@@ -158,26 +158,27 @@
     qid: Q682111
 
   2:
-    label: Passive
-    qid: Q1194697
-
-  3:
-    label: Active
-    qid: Q1317831
-
-  4:
     label: Imperative
     qid: Q22716
 
-  5:
+  3:
     label: Performative
     qid: Q124351233
 
-  6:
+  4:
     label: Conditional
     qid: Q625581
 
-4_tense:
+4_voice:
+  1:
+    label: Passive
+    qid: Q1194697
+
+  2:
+    label: Active
+    qid: Q1317831
+
+5_tense:
   1:
     label: AInfinitive
     qid: Q115223950
@@ -270,7 +271,7 @@
     label: PastTransgressive
     qid: Q12750232
 
-5_phase:
+6_phase:
   1:
     label: IntransitivePhase
     qid: Q113330736
@@ -279,7 +280,7 @@
     label: BasicPhase
     qid: Q113330960
 
-6_person:
+7_person:
   1:
     label: FirstPerson
     qid: Q21714344
@@ -316,7 +317,7 @@
     label: Aorist
     qid: Q216497
 
-7_definiteness:
+8_definiteness:
   1:
     label: Indefinite
     qid: Q53997857
@@ -325,7 +326,7 @@
     label: Definite
     qid: Q53997851
 
-8_number:
+9_number:
   1:
     label: Singular
     qid: Q110786
@@ -418,7 +419,7 @@
     label: WordStem
     qid: Q210523
 
-9_degree:
+10_degree:
   1:
     label: Comparative
     qid: Q14169499

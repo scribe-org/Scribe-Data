@@ -121,7 +121,7 @@
     "functions": [
       {
         "name": "convert_to_csv_or_tsv",
-        "complexity": 108
+        "complexity": 107
       }
     ]
   },
@@ -333,7 +333,7 @@
     "functions": [
       {
         "name": "query_data",
-        "complexity": 83
+        "complexity": 84
       }
     ]
   },
