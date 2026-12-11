@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- `compare_log_files` now counts languages and data types that are missing from the later log as a drop in data ([#762](https://github.com/scribe-org/Scribe-Data/issues/762)).
+
 ## Scribe-Data v6.2.0
 
 ### 🐞 Bug Fixes

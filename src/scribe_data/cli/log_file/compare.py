@@ -97,55 +97,40 @@ def compare_log_files(
     log_field_diffs_dict = {}
     threshold_fail_bool = False
     log_field_fail_percents_dict = {}
-    for lang in later_log_contents.keys():
+    for lang in earlier_log_contents | later_log_contents:
+        earlier_lang_totals = earlier_log_contents.get(lang, {})
+        later_lang_totals = later_log_contents.get(lang, {})
         log_field_diffs_dict[lang] = {}
         log_field_fail_percents_dict[lang] = {}
-        for dt in later_log_contents[lang]:
+        for dt in earlier_lang_totals | later_lang_totals:
             if not include_fields:
-                if (
-                    lang not in earlier_log_contents.keys()
-                    or dt not in earlier_log_contents[lang]
-                ):
-                    prior_value = 0
-
-                else:
-                    prior_value = earlier_log_contents[lang][dt]
-
-                log_field_diffs_dict[lang][dt] = (
-                    later_log_contents[lang][dt] - prior_value
-                )
+                # A data type that's missing from a log has a total of 0 in it.
+                prior_value = earlier_lang_totals.get(dt, 0)
+                later_value = later_lang_totals.get(dt, 0)
+                log_field_diffs_dict[lang][dt] = later_value - prior_value
 
                 if fail_under:
                     percent_change = (
-                        (later_log_contents[lang][dt] / prior_value * 100)
-                        if prior_value != 0
-                        else 100
+                        (later_value / prior_value * 100) if prior_value != 0 else 100
                     )
                     if percent_change < fail_under:
                         log_field_fail_percents_dict[lang][dt] = percent_change
                         threshold_fail_bool = True
 
             else:
+                earlier_dt_fields = earlier_lang_totals.get(dt, {})
+                later_dt_fields = later_lang_totals.get(dt, {})
                 log_field_diffs_dict[lang][dt] = {}
                 log_field_fail_percents_dict[lang][dt] = {}
-                for field in later_log_contents[lang][dt]:
-                    if (
-                        lang not in earlier_log_contents.keys()
-                        or dt not in earlier_log_contents[lang]
-                        or field not in earlier_log_contents[lang][dt]
-                    ):
-                        prior_value = 0
-
-                    else:
-                        prior_value = earlier_log_contents[lang][dt][field]
-
-                    log_field_diffs_dict[lang][dt][field] = (
-                        later_log_contents[lang][dt][field] - prior_value
-                    )
+                # Fields that are only in the earlier log are ignored, as fields can be renamed between updates.
+                for field in later_dt_fields:
+                    prior_value = earlier_dt_fields.get(field, 0)
+                    later_value = later_dt_fields[field]
+                    log_field_diffs_dict[lang][dt][field] = later_value - prior_value
 
                     if fail_under:
                         percent_change = (
-                            (later_log_contents[lang][dt][field] / prior_value * 100)
+                            (later_value / prior_value * 100)
                             if prior_value != 0
                             else 100
                         )
