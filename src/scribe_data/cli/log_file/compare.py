@@ -123,9 +123,13 @@ def compare_log_files(
                 log_field_diffs_dict[lang][dt] = {}
                 log_field_fail_percents_dict[lang][dt] = {}
                 # Fields that are only in the earlier log are ignored, as fields can be renamed between updates.
-                for field in later_dt_fields:
+                # If the language or data type is missing from the later log, all of its fields count as dropped.
+                fields_to_compare = (
+                    later_dt_fields if dt in later_lang_totals else earlier_dt_fields
+                )
+                for field in fields_to_compare:
                     prior_value = earlier_dt_fields.get(field, 0)
-                    later_value = later_dt_fields[field]
+                    later_value = later_dt_fields.get(field, 0)
                     log_field_diffs_dict[lang][dt][field] = later_value - prior_value
 
                     if fail_under:
