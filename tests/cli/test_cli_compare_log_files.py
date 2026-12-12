@@ -77,3 +77,45 @@ def test_compare_log_files_shows_language_missing_from_later_log(
     compare.compare_log_files()
 
     assert "- German nouns: -50" in capsys.readouterr().out
+
+
+def write_data_type_fields_log(
+    log_dir: Path, timestamp: str, totals: dict[str, dict[str, dict[str, int]]]
+) -> None:
+    log_file = log_dir / f"scribe_data_log_file_data_type_fields_{timestamp}.json"
+    log_file.write_text(json.dumps(totals), encoding="utf-8")
+
+
+def test_compare_log_files_rejects_data_type_missing_from_later_field_log(
+    log_dir: Path,
+) -> None:
+    write_data_type_fields_log(
+        log_dir,
+        "20260101000000",
+        {"german": {"nouns": {"singular": 100}, "verbs": {"infinitive": 100}}},
+    )
+    write_data_type_fields_log(
+        log_dir, "20260102000000", {"german": {"nouns": {"singular": 100}}}
+    )
+
+    with pytest.raises(ValueError, match=r"German verbs infinitive: 0(?:\.0+)?%"):
+        compare.compare_log_files(include_fields=True, fail_under=80)
+
+
+def test_compare_log_files_rejects_language_missing_from_later_field_log(
+    log_dir: Path,
+) -> None:
+    write_data_type_fields_log(
+        log_dir,
+        "20260101000000",
+        {
+            "english": {"verbs": {"infinitive": 100}},
+            "german": {"verbs": {"infinitive": 100}},
+        },
+    )
+    write_data_type_fields_log(
+        log_dir, "20260102000000", {"english": {"verbs": {"infinitive": 100}}}
+    )
+
+    with pytest.raises(ValueError, match=r"German verbs infinitive: 0(?:\.0+)?%"):
+        compare.compare_log_files(include_fields=True, fail_under=80)
