@@ -18,6 +18,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 - Scribe-Data data contracts and the `lexeme_form_metadata.yaml` file were updated to fix issues with data being parsed appropriately given conflicting names of forms.
 - All Scribe-Data SPARQL queries were updated given the changes to the contracts and lexeme metadata file.
+- Auxiliary verbs are now derived for German verbs during Wikidata lexeme dump parsing.
 
 ### ⬆️ Dependencies
 
