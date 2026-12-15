@@ -13,9 +13,9 @@ SELECT
   ?lastModified
   ?verb
   ?pastPlural
-  ?feminineSingularPast
-  ?masculineSingularPast
-  ?neuterSingularPast
+  ?femininePastSingular
+  ?masculinePastSingular
+  ?neuterPastSingular
 
 WHERE {
   ?lexeme dct:language wd:Q7737;
@@ -30,20 +30,20 @@ WHERE {
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?femSinPasForm.
-    ?femSinPasForm ontolex:representation ?feminineSingularPast;
+    ?lexeme ontolex:lexicalForm ?femPasSinForm.
+    ?femPasSinForm ontolex:representation ?femininePastSingular;
     wikibase:grammaticalFeature wd:Q1775415, wd:Q1994301, wd:Q110786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?masSinPasForm.
-    ?masSinPasForm ontolex:representation ?masculineSingularPast;
+    ?lexeme ontolex:lexicalForm ?masPasSinForm.
+    ?masPasSinForm ontolex:representation ?masculinePastSingular;
     wikibase:grammaticalFeature wd:Q499327, wd:Q1994301, wd:Q110786.
   }
 
   OPTIONAL {
-    ?lexeme ontolex:lexicalForm ?neuSinPasForm.
-    ?neuSinPasForm ontolex:representation ?neuterSingularPast;
+    ?lexeme ontolex:lexicalForm ?neuPasSinForm.
+    ?neuPasSinForm ontolex:representation ?neuterPastSingular;
     wikibase:grammaticalFeature wd:Q1775461, wd:Q1994301, wd:Q110786.
   }
 }

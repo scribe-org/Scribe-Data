@@ -36,13 +36,13 @@ verbs:
           tenseForms:
             1:
               label: я/ты/она
-              value: feminineSingularPast
+              value: femininePastSingular
             2:
               label: я/ты/он
-              value: masculineSingularPast
+              value: masculinePastSingular
             3:
               label: оно
-              value: neuterSingularPast
+              value: neuterPastSingular
             4:
               label: мы/вы/они
               value: pastPlural
