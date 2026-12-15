@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scribe-data"
-version = "6.2.0"
+version = "6.3.0"
 description = "Wikidata and Wiktionary language data extraction"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -28,7 +28,7 @@ dependencies = [
     "mwparserfromhell==0.7.3",
     "orjson==3.13.0",
     "packaging==26.4",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
     "questionary==2.1.1",
     "requests==2.34.2",
     "rich==15.0.0",

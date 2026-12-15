@@ -29,48 +29,48 @@ verbs:
   # Sections provide meta tense selections if there is more than one tense included.
   conjugations:
     1:
-      sectionTitle: Настоящее
-      tenses:
-        1:
-          tenseTitle: Indicative Present
-          tenseForms:
-            1:
-              label: я
-              value: indicativePresentFirstPersonSingular
-            2:
-              label: ты
-              value: indicativePresentSecondPersonSingular
-            3:
-              label: он/она/оно
-              value: indicativePresentThirdPersonSingular
-            4:
-              label: мы
-              value: indicativePresentFirstPersonPlural
-            5:
-              label: вы
-              value: indicativePresentSecondPersonPlural
-            6:
-              label: они
-              value: indicativePresentThirdPersonPlural
-
-    2:
       sectionTitle: Прошедшее
       tenses:
         1:
-          tenseTitle: Indicative Past
+          tenseTitle: Прошедшее
           tenseForms:
             1:
               label: я/ты/она
-              value: feminineIndicativePast
+              value: feminineSingularPast
             2:
               label: я/ты/он
-              value: masculineIndicativePast
+              value: masculineSingularPast
             3:
               label: оно
-              value: neuterIndicativePast
+              value: neuterSingularPast
             4:
               label: мы/вы/они
-              value: indicativePastPlural
+              value: pastPlural
+
+    2:
+      sectionTitle: Будущее
+      tenses:
+        1:
+          tenseTitle: Будущее
+          tenseForms:
+            1:
+              label: я
+              value: futureFirstPersonSingular
+            2:
+              label: ты
+              value: futureSecondPersonSingular
+            3:
+              label: он/она/оно
+              value: futureThirdPersonSingular
+            4:
+              label: мы
+              value: futureFirstPersonPlural
+            5:
+              label: вы
+              value: futureSecondPersonPlural
+            6:
+              label: они
+              value: futureThirdPersonPlural
 
 # MARK: Translations
 

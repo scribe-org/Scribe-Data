@@ -221,7 +221,7 @@
 
   11:
     label: EnglishPastParticiple
-    qid: Q12717679
+    qid: Q1230649
 
   12:
     label: PastParticiple
@@ -252,11 +252,11 @@
     qid: Q1240211
 
   19:
-    label: Imperfect
+    label: FrenchImperfect
     qid: Q108524486
 
   20:
-    label: PastImperfect
+    label: Imperfect
     qid: Q12547192
 
   21:

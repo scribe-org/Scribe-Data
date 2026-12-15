@@ -28,36 +28,36 @@ WHERE {
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indPasImpFirPerSinForm.
     ?indPasImpFirPerSinForm ontolex:representation ?indicativePastImperfectFirstPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q108524486, wd:Q21714344, wd:Q110786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q12547192, wd:Q21714344, wd:Q110786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indPasImpFirPerPluForm.
     ?indPasImpFirPerPluForm ontolex:representation ?indicativePastImperfectFirstPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q108524486, wd:Q21714344, wd:Q146786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q12547192, wd:Q21714344, wd:Q146786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indPasImpSecPerSinForm.
     ?indPasImpSecPerSinForm ontolex:representation ?indicativePastImperfectSecondPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q108524486, wd:Q51929049, wd:Q110786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q12547192, wd:Q51929049, wd:Q110786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indPasImpSecPerPluForm.
     ?indPasImpSecPerPluForm ontolex:representation ?indicativePastImperfectSecondPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q108524486, wd:Q51929049, wd:Q146786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q12547192, wd:Q51929049, wd:Q146786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indPasImpThiPerSinForm.
     ?indPasImpThiPerSinForm ontolex:representation ?indicativePastImperfectThirdPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q108524486, wd:Q51929074, wd:Q110786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q12547192, wd:Q51929074, wd:Q110786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indPasImpThiPerPluForm.
     ?indPasImpThiPerPluForm ontolex:representation ?indicativePastImperfectThirdPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q108524486, wd:Q51929074, wd:Q146786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q1994301, wd:Q12547192, wd:Q51929074, wd:Q146786.
   }
 }
