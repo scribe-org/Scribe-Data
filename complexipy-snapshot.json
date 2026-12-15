@@ -323,7 +323,7 @@
       },
       {
         "name": "LexemeProcessor::_process_forms",
-        "complexity": 120
+        "complexity": 121
       }
     ]
   },
