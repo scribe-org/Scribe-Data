@@ -243,6 +243,7 @@ class LexemeProcessor:
         lexicalCategory = lexeme["lexicalCategory"]
         lastModified = lexeme["modified"]
         gender_pid = wikidata_qids_pids.get("gender")
+        auxiliary_verb_pid = wikidata_qids_pids.get("auxiliary_verb")
 
         forms_data = {}
 
@@ -298,7 +299,7 @@ class LexemeProcessor:
                             else:
                                 cat_dict[form_name] = form_value
 
-        # Add gender feature if gender property exists in claims.
+        # Add gender statement value for nouns if the property exists in claims.
         if gender_pid and "claims" in lexeme and gender_pid in lexeme.get("claims", {}):
             if claims := lexeme["claims"][gender_pid]:
                 values = []
@@ -311,6 +312,24 @@ class LexemeProcessor:
 
                 if values:
                     cat_dict["gender"] = " | ".join(sorted(values))
+
+        # Add auxiliary verb statement value for German verbs if the property exists in claims.
+        if (
+            auxiliary_verb_pid
+            and "claims" in lexeme
+            and auxiliary_verb_pid in lexeme.get("claims", {})
+        ):
+            if claims := lexeme["claims"][auxiliary_verb_pid]:
+                values = []
+                for aux_verb in claims:
+                    if aux_verb.get("mainsnak", {}).get("snaktype") == "value":
+                        aux_verb_id = aux_verb["mainsnak"]["datavalue"]["value"]["id"]
+                        if aux_verb_id in self._feature_label_cache:
+                            _, aux_verb_label = self._feature_label_cache[aux_verb_id]
+                            values.append(aux_verb_label)
+
+                if values:
+                    cat_dict["auxiliaryVerb"] = " | ".join(sorted(values))
 
         if forms_data:
             for lexeme_id, new_lang_data in forms_data.items():
