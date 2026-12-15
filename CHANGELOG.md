@@ -12,6 +12,17 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+## Scribe-Data v6.3.0
+
+### 🐞 Bug Fixes
+
+- Scribe-Data data contracts and the `lexeme_form_metadata.yaml` file were updated to fix issues with data being parsed appropriately given conflicting names of forms.
+- All Scribe-Data SPARQL queries were updated given the changes to the contracts and lexeme metadata file.
+
+### ⬆️ Dependencies
+
+- All production dependencies were updated.
+
 ## Scribe-Data v6.2.0
 
 ### 🐞 Bug Fixes
