@@ -221,7 +221,7 @@
 
   11:
     label: EnglishPastParticiple
-    qid: Q12717679
+    qid: Q1230649
 
   12:
     label: PastParticiple
@@ -252,11 +252,11 @@
     qid: Q1240211
 
   19:
-    label: Imperfect
+    label: FrenchImperfect
     qid: Q108524486
 
   20:
-    label: PastImperfect
+    label: Imperfect
     qid: Q12547192
 
   21:
@@ -364,58 +364,54 @@
     qid: Q814722
 
   10:
-    label: EnglishPastParticiple
-    qid: Q1230649
-
-  11:
     label: PassiveParticiple
     qid: Q72249544
 
-  12:
+  11:
     label: ActiveParticiple
     qid: Q72249355
 
-  13:
+  12:
     label: ConjunctiveParticiple
     qid: Q113133303
 
-  14:
+  13:
     label: Adverbial
     qid: Q380012
 
-  15:
+  14:
     label: AdverbialLocation
     qid: Q5978303
 
-  16:
+  15:
     label: AdverbOfManner
     qid: Q113320444
 
-  17:
+  16:
     label: LocativeAdverb
     qid: Q1522423
 
-  18:
+  17:
     label: AbsoluteConstruction
     qid: Q4669807
 
-  19:
+  18:
     label: Phrase
     qid: Q187931
 
-  20:
+  19:
     label: FiilMudari
     qid: Q12230930
 
-  21:
+  20:
     label: Contraction
     qid: Q126473
 
-  22:
+  21:
     label: Short
     qid: Q4239848
 
-  23:
+  22:
     label: WordStem
     qid: Q210523
 

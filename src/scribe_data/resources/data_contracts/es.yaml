@@ -64,22 +64,22 @@ verbs:
           tenseForms:
             1:
               label: yo
-              value: preteriteFirstPersonSingular
+              value: indicativePreteriteFirstPersonSingular
             2:
               label: tú
-              value: preteriteSecondPersonSingular
+              value: indicativePreteriteSecondPersonSingular
             3:
               label: él/ella/Ud.
-              value: preteriteThirdPersonSingular
+              value: indicativePreteriteThirdPersonSingular
             4:
               label: nosotros
-              value: preteriteFirstPersonPlural
+              value: indicativePreteriteFirstPersonPlural
             5:
               label: vosotros
-              value: preteriteSecondPersonPlural
+              value: indicativePreteriteSecondPersonPlural
             6:
               label: ellos/ellas/Uds.
-              value: preteriteThirdPersonPlural
+              value: indicativePreteriteThirdPersonPlural
 
     3:
       sectionTitle: Imperfecto

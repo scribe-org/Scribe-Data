@@ -86,22 +86,22 @@ verbs:
           tenseForms:
             1:
               label: eu
-              value: indicativePastImperfectFirstPersonSingular
+              value: indicativeImperfectFirstPersonSingular
             2:
               label: tu
-              value: indicativePastImperfectSecondPersonSingular
+              value: indicativeImperfectSecondPersonSingular
             3:
               label: ele/ela/você
-              value: indicativePastImperfectThirdPersonSingular
+              value: indicativeImperfectThirdPersonSingular
             4:
               label: nós
-              value: indicativePastImperfectFirstPersonPlural
+              value: indicativeImperfectFirstPersonPlural
             5:
               label: vós
-              value: indicativePastImperfectSecondPersonPlural
+              value: indicativeImperfectSecondPersonPlural
             6:
               label: eles/elas/vocês
-              value: indicativePastImperfectThirdPersonPlural
+              value: indicativeImperfectThirdPersonPlural
 
     4:
       sectionTitle: Futuro Simples
