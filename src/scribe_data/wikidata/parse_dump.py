@@ -324,9 +324,12 @@ class LexemeProcessor:
                 for aux_verb in claims:
                     if aux_verb.get("mainsnak", {}).get("snaktype") == "value":
                         aux_verb_id = aux_verb["mainsnak"]["datavalue"]["value"]["id"]
-                        if aux_verb_id in self._feature_label_cache:
-                            _, aux_verb_label = self._feature_label_cache[aux_verb_id]
-                            values.append(aux_verb_label)
+
+                        if aux_verb_id == "L1761":
+                            values.append("sein")
+
+                        elif aux_verb_id == "L4179":
+                            values.append("haben")
 
                 if values:
                     cat_dict["auxiliaryVerb"] = " | ".join(sorted(values))
