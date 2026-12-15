@@ -324,7 +324,6 @@ class LexemeProcessor:
                 for aux_verb in claims:
                     if aux_verb.get("mainsnak", {}).get("snaktype") == "value":
                         aux_verb_id = aux_verb["mainsnak"]["datavalue"]["value"]["id"]
-
                         if aux_verb_id == "L1761":
                             values.append("sein")
 
