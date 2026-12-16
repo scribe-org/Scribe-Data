@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- `download_wiktionary_dumps` now downloads all requested languages instead of returning after the first language ([#766](https://github.com/scribe-org/Scribe-Data/issues/766)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
