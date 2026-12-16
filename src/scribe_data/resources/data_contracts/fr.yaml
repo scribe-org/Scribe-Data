@@ -86,22 +86,22 @@ verbs:
           tenseForms:
             1:
               label: je
-              value: indicativeImperfectFirstPersonSingular
+              value: indicativeFrenchImperfectFirstPersonSingular
             2:
               label: tu
-              value: indicativeImperfectSecondPersonSingular
+              value: indicativeFrenchImperfectSecondPersonSingular
             3:
               label: il/elle
-              value: indicativeImperfectThirdPersonSingular
+              value: indicativeFrenchImperfectThirdPersonSingular
             4:
               label: nous
-              value: indicativeImperfectFirstPersonPlural
+              value: indicativeFrenchImperfectFirstPersonPlural
             5:
               label: vous
-              value: indicativeImperfectSecondPersonPlural
+              value: indicativeFrenchImperfectSecondPersonPlural
             6:
               label: ils/elles
-              value: indicativeImperfectThirdPersonPlural
+              value: indicativeFrenchImperfectThirdPersonPlural
 
     4:
       sectionTitle: Futur

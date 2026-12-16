@@ -216,6 +216,28 @@ class TestValidateLanguageAndDataType(unittest.TestCase):
                 "validate_languages_and_data_types raised ValueError unexpectedly with valid lists!"
             )
 
+    def test_utils_validate_languages_and_data_types_with_strings(self) -> None:
+        """
+        Test validation with a single language and data type passed as strings.
+        """
+        self.assertTrue(
+            validate_languages_and_data_types(languages="swedish", data_types="nouns")
+        )
+
+    def test_utils_validate_languages_and_data_types_invalid_strings(self) -> None:
+        """
+        Test that invalid strings give one error each, not one per character.
+        """
+        with self.assertRaises(ValueError) as context:
+            validate_languages_and_data_types(
+                languages="InvalidLanguage", data_types="InvalidDataType"
+            )
+
+        self.assertEqual(
+            str(context.exception),
+            "Invalid language 'InvalidLanguage'.\nInvalid data-type 'InvalidDataType'.",
+        )
+
     def test_utils_validate_languages_and_data_types_with_qids(self) -> None:
         """
         Test validation directly with QIDs.

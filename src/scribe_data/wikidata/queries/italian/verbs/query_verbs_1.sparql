@@ -28,36 +28,36 @@ WHERE {
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indImpFirPerSinForm.
     ?indImpFirPerSinForm ontolex:representation ?indicativeImperfectFirstPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q108524486, wd:Q21714344, wd:Q110786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q12547192, wd:Q21714344, wd:Q110786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indImpFirPerPluForm.
     ?indImpFirPerPluForm ontolex:representation ?indicativeImperfectFirstPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q108524486, wd:Q21714344, wd:Q146786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q12547192, wd:Q21714344, wd:Q146786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indImpSecPerSinForm.
     ?indImpSecPerSinForm ontolex:representation ?indicativeImperfectSecondPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q108524486, wd:Q51929049, wd:Q110786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q12547192, wd:Q51929049, wd:Q110786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indImpSecPerPluForm.
     ?indImpSecPerPluForm ontolex:representation ?indicativeImperfectSecondPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q108524486, wd:Q51929049, wd:Q146786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q12547192, wd:Q51929049, wd:Q146786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indImpThiPerSinForm.
     ?indImpThiPerSinForm ontolex:representation ?indicativeImperfectThirdPersonSingular;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q108524486, wd:Q51929074, wd:Q110786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q12547192, wd:Q51929074, wd:Q110786.
   }
 
   OPTIONAL {
     ?lexeme ontolex:lexicalForm ?indImpThiPerPluForm.
     ?indImpThiPerPluForm ontolex:representation ?indicativeImperfectThirdPersonPlural;
-    wikibase:grammaticalFeature wd:Q682111, wd:Q108524486, wd:Q51929074, wd:Q146786.
+    wikibase:grammaticalFeature wd:Q682111, wd:Q12547192, wd:Q51929074, wd:Q146786.
   }
 }

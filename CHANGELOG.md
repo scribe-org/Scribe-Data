@@ -10,15 +10,33 @@ Scribe-Data tries to follow [semantic versioning](https://semver.org/), a MAJOR.
 
 Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
-## [Upcoming] Scribe-Data v6.2.0
+## [Upcoming] Scribe-Data v6.X.Y
+
+## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
 
+- Scribe-Data data contracts and the `lexeme_form_metadata.yaml` file were updated to fix issues with data being parsed appropriately given conflicting names of forms.
+- All Scribe-Data SPARQL queries were updated given the changes to the contracts and lexeme metadata file.
+- Auxiliary verbs are now derived for German verbs during Wikidata lexeme dump parsing.
+
+### ⬆️ Dependencies
+
+- All production dependencies were updated.
+
+## Scribe-Data v6.2.0
+
+### 🐞 Bug Fixes
+
+- CSV and TSV conversion preserves values in lists of records when `--identifier-case snake` is used.
 - CSV and TSV conversion now finds JSON files in the default export directory when `--input-file` is omitted ([#741](https://github.com/scribe-org/Scribe-Data/issues/741)).
 - All data contracts were updated to the latest available data forms for Wikidata lexemes ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).
 - Wikidata lexeme queries were updated given the updates to the data contracts ([#732](https://github.com/scribe-org/Scribe-Data/issues/732)).
 - `check_contracts` now validates exports against the directory supplied with `--contracts-dir` ([#737](https://github.com/scribe-org/Scribe-Data/issues/737)).
+- `generate_wd_lexeme_queries` now reads contracts from the directory supplied with `--contracts-dir` and accepts a custom `--output-dir` ([#758](https://github.com/scribe-org/Scribe-Data/issues/758)).
 - `generate_log_file` now writes UTC timestamps on systems without a time zone database.
+- The `list` and `total` commands now accept a single language or data type instead of checking it one character at a time ([#756](https://github.com/scribe-org/Scribe-Data/issues/756)).
+- An alert is shown to the user when there is no query for a language and data type combination.
 
 ### ✅ Tests
 
