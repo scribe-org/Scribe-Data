@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- Wikidata lexeme downloads now report HTTP errors before creating or overwriting the dump file ([#769](https://github.com/scribe-org/Scribe-Data/issues/769)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes

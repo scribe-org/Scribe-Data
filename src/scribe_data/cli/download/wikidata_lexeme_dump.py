@@ -279,15 +279,18 @@ def wd_lexeme_dump_download_wrapper(
         if user_response:
             rprint(f"[bold blue]Downloading dump to {output_path}...[/bold blue]")
 
-            response = requests.get(
+            with requests.get(
                 dump_url, headers=USER_AGENT_HEADER, stream=True, timeout=30
-            )
-            total_size = int(response.headers.get("content-length", 0))
+            ) as response:
+                response.raise_for_status()
+                total_size = int(response.headers.get("content-length", 0))
 
-            with open(output_path, "wb") as f:
-                with tqdm(
-                    total=total_size, unit="iB", unit_scale=True, desc=filename
-                ) as pbar:
+                with (
+                    open(output_path, "wb") as f,
+                    tqdm(
+                        total=total_size, unit="iB", unit_scale=True, desc=filename
+                    ) as pbar,
+                ):
                     for chunk in response.iter_content(chunk_size=8192):
                         if chunk:
                             f.write(chunk)
