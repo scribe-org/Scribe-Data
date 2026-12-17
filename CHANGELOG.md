@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### ✅ Tests
+
+- Added test coverage for generating emoji keywords in `process_unicode` ([#745](https://github.com/scribe-org/Scribe-Data/issues/745)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
