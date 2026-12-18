@@ -106,6 +106,15 @@ def convert_to_csv_or_tsv(
             print(f"Error reading '{input_file_path}': {e}")
             continue
 
+        # A data type with no records has nothing to convert. A query that
+        # returns no rows exports an empty object, and looking up its first
+        # key below would raise an IndexError.
+        if isinstance(data, dict) and not data:
+            print(
+                f"No data found for {dtype} conversion at '{input_file_path}'."
+            )
+            continue
+
         # Determine the delimiter based on output type.
         delimiter = "," if output_type == "csv" else "\t"
 
@@ -133,7 +142,7 @@ def convert_to_csv_or_tsv(
                 if isinstance(data, dict):
                     first_key = list(data.keys())[0]
 
-                    first_val = next(iter(data.values())) if data else None
+                    first_val = next(iter(data.values()))
                     if isinstance(first_val, dict):
                         # Handle case: { key: { value1: ..., value2: ... } }.
                         columns = sorted(first_val.keys())
