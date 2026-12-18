@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- `scribe-data convert` no longer raises an `IndexError` when the JSON file for a data type is an empty object, which is what a query with no results exports.
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
