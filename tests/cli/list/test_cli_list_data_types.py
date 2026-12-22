@@ -42,6 +42,50 @@ class TestCLIListDataTypes(unittest.TestCase):
         ]
         mock_print.assert_has_calls(expected_calls)
 
+    @patch("builtins.print")
+    def test_cli_list_data_types_language_name_case_and_iso(
+        self, mock_print: MagicMock
+    ) -> None:
+        expected_calls = [
+            call(),
+            call("Available data types: English"),
+            call("============================="),
+            call("emoji-keywords"),
+            call("nouns"),
+            call("verbs"),
+            call(),
+        ]
+
+        for language in ["English", "en", " EN "]:
+            with self.subTest(language=language):
+                mock_print.reset_mock()
+                list_data_types(language)
+                mock_print.assert_has_calls(expected_calls)
+
+    @patch("builtins.print")
+    def test_cli_list_data_types_sub_language(self, mock_print: MagicMock) -> None:
+        for language in ["nynorsk", "Nynorsk Norwegian", "nn"]:
+            with self.subTest(language=language):
+                mock_print.reset_mock()
+                list_data_types(language)
+                mock_print.assert_any_call("Available data types: Nynorsk")
+                mock_print.assert_any_call("emoji-keywords")
+
+    @patch("builtins.print")
+    def test_cli_list_data_types_language_without_query_directory(
+        self, mock_print: MagicMock
+    ) -> None:
+        list_data_types("arabic")
+
+        expected_calls = [
+            call(),
+            call("Available data types: Arabic"),
+            call("============================"),
+            call("emoji-keywords"),
+            call(),
+        ]
+        mock_print.assert_has_calls(expected_calls)
+
     def test_cli_list_data_types_invalid_language(self) -> None:
         with self.assertRaises(ValueError):
             list_data_types("InvalidLanguage")

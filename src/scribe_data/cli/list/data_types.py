@@ -9,13 +9,39 @@ from pathlib import Path
 from scribe_data.utils import (
     WIKIDATA_QUERIES_DIR,
     format_sublanguage_name,
-    get_language_iso,
-    language_map,
+    get_language_from_iso,
     language_metadata,
     list_all_languages,
+    resolve_lang_iso,
 )
 
 # MARK: Data Types
+
+
+def _resolve_language_name_and_iso(language: str) -> tuple[str, str]:
+    """
+    Resolve a language or sub-language name or ISO code to its name and ISO code.
+
+    Parameters
+    ----------
+    language : str
+        The language as passed to the CLI (e.g. 'English', 'en' or 'Nynorsk Norwegian').
+
+    Returns
+    -------
+    tuple[str, str]
+        The lowercase name of the language and its ISO code.
+
+    Raises
+    ------
+    ValueError
+        If the language is not recognized.
+    """
+    iso = resolve_lang_iso(language)
+    if iso is None:
+        raise ValueError(f"Language '{language.capitalize()}' is not recognized.")
+
+    return get_language_from_iso(iso).lower(), iso
 
 
 def list_data_types(language: str = "") -> None:
@@ -29,17 +55,15 @@ def list_data_types(language: str = "") -> None:
     """
     languages = list_all_languages(language_metadata)
     if language:
-        language = format_sublanguage_name(language, language_metadata)
-        language_data = language_map.get(language.lower())
-        language_dir = WIKIDATA_QUERIES_DIR / language.lower()
-
-        if not language_data:
-            raise ValueError(f"Language '{language.capitalize()}' is not recognized.")
-
-        data_types = {f.name for f in language_dir.iterdir() if f.is_dir()}
+        language, iso = _resolve_language_name_and_iso(language)
+        language_dir = WIKIDATA_QUERIES_DIR / language
+        data_types = (
+            {f.name for f in language_dir.iterdir() if f.is_dir()}
+            if language_dir.is_dir()
+            else set()
+        )
 
         # Add emoji keywords if available.
-        iso = get_language_iso(language=language)
         path_to_cldr_annotations = (
             Path(__file__).parent.parent.parent
             / "unicode"
