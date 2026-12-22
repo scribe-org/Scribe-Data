@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### ✅ Tests
+
+- Added test coverage for contract values, query file names and splitting forms into queries in `generate_utils` ([#772](https://github.com/scribe-org/Scribe-Data/issues/772)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
