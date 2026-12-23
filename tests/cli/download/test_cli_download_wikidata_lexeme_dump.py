@@ -5,9 +5,11 @@ Tests for the CLI download functionality.
 
 import unittest
 from datetime import date
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import MagicMock, mock_open, patch
 
+import pytest
 import requests
 
 from scribe_data.cli.download.wikidata_lexeme_dump import (
@@ -119,6 +121,7 @@ class TestDownloadCLI(unittest.TestCase):
 
         mock_get.return_value.text = 'href="latest-all.json.bz2"'
         mock_get.return_value.raise_for_status = MagicMock()
+        mock_get.return_value.__enter__.return_value = mock_get.return_value
         mock_get.return_value.headers = {"content-length": "100"}
         mock_get.return_value.iter_content = lambda chunk_size: [b"data"] * 10
 
@@ -169,6 +172,7 @@ class TestDownloadCLI(unittest.TestCase):
         mock_confirm.return_value.ask.return_value = True
         mock_get.return_value.text = 'href="latest-all.json.bz2"'
         mock_get.return_value.raise_for_status = MagicMock()
+        mock_get.return_value.__enter__.return_value = mock_get.return_value
         mock_get.return_value.headers = {"content-length": "100"}
         mock_get.return_value.iter_content = lambda chunk_size: [b"data"] * 10
 
@@ -348,3 +352,33 @@ class TestDownloadCLI(unittest.TestCase):
             expected_msg = "Invalid date format: invalid-date. Expected formats: YYYYMMDD, YYYY/MM/DD, or YYYY-MM-DD."
             calls = [call[0][0] for call in mock_print.call_args_list]
             self.assertIn(expected_msg, calls)
+
+
+@pytest.mark.parametrize("status", [404, 503])
+@pytest.mark.parametrize("existing", [False, True])
+def test_download_http_error_leaves_destination_untouched(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], status: int, existing: bool
+) -> None:
+    destination = tmp_path / "wikidata-20240101-lexemes.json.bz2"
+    if existing:
+        destination.write_bytes(b"previous dump")
+
+    listing = MagicMock(text=f'href="{destination.name}"')
+    response = requests.Response()
+    response.status_code = status
+    response.raw = BytesIO(b"error page")
+
+    with patch("requests.get", side_effect=[listing, response]):
+        result = wd_lexeme_dump_download_wrapper(
+            dump_snapshot="20240101", output_dir=tmp_path, default=True
+        )
+
+    if existing:
+        assert destination.read_bytes() == b"previous dump"
+    else:
+        assert not destination.exists()
+    assert result is None
+    assert response.raw.closed
+    output = capsys.readouterr().out
+    assert "Error downloading dump" in output
+    assert "completed successfully" not in output
