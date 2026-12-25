@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### ✅ Tests
+
+- Added test coverage for checking and installing PyICU in `check_pyicu` ([#744](https://github.com/scribe-org/Scribe-Data/issues/744)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
