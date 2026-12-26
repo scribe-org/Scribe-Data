@@ -213,3 +213,31 @@ def test_list_of_records_preserves_values(
             ["run", "infinitive"],
             ["run", "base"],
         ]
+
+
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+def test_output_dir_given_as_string(
+    tmp_path: Path, output_type: str, delimiter: str
+) -> None:
+    """
+    Verify that an output directory passed as a string, as the CLI does for --output-dir, works.
+    """
+    input_path = tmp_path / "input.json"
+    input_path.write_text(json.dumps({"a": {"plural": "as"}}), encoding="utf-8")
+    output_dir = tmp_path / "output"
+
+    convert_to_csv_or_tsv(
+        language="English",
+        data_types="nouns",
+        input_path=input_path,
+        output_dir=str(output_dir),
+        output_type=output_type,
+    )
+
+    with (output_dir / "English" / f"nouns.{output_type}").open(
+        encoding="utf-8", newline=""
+    ) as output_file:
+        assert list(csv.reader(output_file, delimiter=delimiter)) == [
+            ["noun", "plural"],
+            ["a", "as"],
+        ]
