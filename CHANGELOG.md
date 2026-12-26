@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- `scribe-data convert` to CSV or TSV no longer fails with a `TypeError` when an output directory is given with `--output-dir`.
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
