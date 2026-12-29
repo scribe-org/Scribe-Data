@@ -213,3 +213,81 @@ def test_list_of_records_preserves_values(
             ["run", "infinitive"],
             ["run", "base"],
         ]
+
+
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+def test_nested_dict_keeps_columns_missing_from_first_entry(
+    tmp_path: Path, output_type: str, delimiter: str
+) -> None:
+    """
+    Verify that a column only later entries have is still written.
+    """
+    input_path = tmp_path / "input.json"
+    input_path.write_text(
+        json.dumps(
+            {
+                "L1": {"singular": "house", "plural": "houses"},
+                "L2": {"singular": "tree", "plural": "trees", "gender": "masculine"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    output_dir = tmp_path / "output"
+
+    convert_to_csv_or_tsv(
+        language="German",
+        data_types="nouns",
+        input_path=input_path,
+        output_dir=output_dir,
+        output_type=output_type,
+    )
+
+    with (output_dir / "German" / f"nouns.{output_type}").open(
+        encoding="utf-8", newline=""
+    ) as output_file:
+        assert list(csv.reader(output_file, delimiter=delimiter)) == [
+            ["noun", "gender", "plural", "singular"],
+            ["L1", "", "houses", "house"],
+            ["L2", "masculine", "trees", "tree"],
+        ]
+
+
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+def test_list_of_records_keeps_columns_missing_from_first_record(
+    tmp_path: Path, output_type: str, delimiter: str
+) -> None:
+    """
+    Verify that a column only later records have is still written.
+    """
+    input_path = tmp_path / "input.json"
+    input_path.write_text(
+        json.dumps(
+            {
+                "run": [
+                    {"formLabel": "infinitive"},
+                    {"formLabel": "past", "tense": "past"},
+                ],
+                "go": [{"formLabel": "base", "mood": "indicative"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    output_dir = tmp_path / "output"
+
+    convert_to_csv_or_tsv(
+        language="English",
+        data_types="verbs",
+        input_path=input_path,
+        output_dir=output_dir,
+        output_type=output_type,
+    )
+
+    with (output_dir / "English" / f"verbs.{output_type}").open(
+        encoding="utf-8", newline=""
+    ) as output_file:
+        assert list(csv.reader(output_file, delimiter=delimiter)) == [
+            ["verb", "formLabel", "tense", "mood"],
+            ["run", "infinitive", "", ""],
+            ["run", "past", "past", ""],
+            ["go", "base", "", "indicative"],
+        ]

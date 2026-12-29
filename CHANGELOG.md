@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- CSV and TSV conversion now writes a column for every field in the JSON, including fields that the first entry does not have ([#780](https://github.com/scribe-org/Scribe-Data/issues/780)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
