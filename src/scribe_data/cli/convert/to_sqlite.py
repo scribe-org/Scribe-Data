@@ -150,7 +150,7 @@ def translations_to_sqlite(
         unit="tables",
     ):
         print(f"Creating/Updating {lang} translations table...")
-        json_file_path = Path(input_path) / lang / "translations.json"
+        json_file_path = Path(input_path) / lang.replace(" ", "_") / "translations.json"
 
         if not json_file_path.exists():
             print(
@@ -362,9 +362,10 @@ def convert_to_sqlite(
         )
 
     # Prepare data types to process.
+    # Note: `get` saves Wikidata JSON in folders like "english" or "bokmål_norwegian".
     language_data_type_dict = {}
     for lang in languages:
-        lang_dir = Path(input_path) / "/".join(reversed(lang.split()))
+        lang_dir = Path(input_path) / lang.replace(" ", "_")
         if lang_dir.is_dir():
             language_data_type_dict[lang] = [
                 f.split(".json")[0]
@@ -465,7 +466,9 @@ def convert_to_sqlite(
 
             for dt in language_data_type_dict[lang]:
                 print(f"Creating/Updating {lang} {dt} table...")
-                json_file_path = Path(input_path) / lang / f"{dt}.json"
+                json_file_path = (
+                    Path(input_path) / lang.replace(" ", "_") / f"{dt}.json"
+                )
 
                 if not json_file_path.exists():
                     print(

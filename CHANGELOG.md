@@ -12,6 +12,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 ## [Upcoming] Scribe-Data v6.X.Y
 
+### 🐞 Bug Fixes
+
+- Converting to SQLite now finds the JSON data of sub-languages such as Bokmål in the folder that `get` saves it to ([#782](https://github.com/scribe-org/Scribe-Data/issues/782)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
