@@ -291,3 +291,40 @@ def test_list_of_records_keeps_columns_missing_from_first_record(
             ["run", "past", "past", ""],
             ["go", "base", "", "indicative"],
         ]
+
+
+@pytest.mark.parametrize(("output_type", "delimiter"), [("csv", ","), ("tsv", "\t")])
+def test_string_lists_keep_values_beyond_first_entry_length(
+    tmp_path: Path, output_type: str, delimiter: str
+) -> None:
+    """
+    Verify that a later list longer than the first one keeps all its values.
+    """
+    input_path = tmp_path / "input.json"
+    input_path.write_text(
+        json.dumps({"hello": ["world"], "good": ["morning", "night", "bye"]}),
+        encoding="utf-8",
+    )
+    output_dir = tmp_path / "output"
+
+    convert_to_csv_or_tsv(
+        language="English",
+        data_types="autosuggestions",
+        input_path=input_path,
+        output_dir=output_dir,
+        output_type=output_type,
+    )
+
+    with (output_dir / "English" / f"autosuggestions.{output_type}").open(
+        encoding="utf-8", newline=""
+    ) as output_file:
+        assert list(csv.reader(output_file, delimiter=delimiter)) == [
+            [
+                "autosuggestion",
+                "autosuggestion_1",
+                "autosuggestion_2",
+                "autosuggestion_3",
+            ],
+            ["hello", "world", "", ""],
+            ["good", "morning", "night", "bye"],
+        ]

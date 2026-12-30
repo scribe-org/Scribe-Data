@@ -218,13 +218,12 @@ def convert_to_csv_or_tsv(
                                 if identifier_case == "snake"
                                 else dtype[:-1]
                             ]
-                            header += [
-                                f"autosuggestion_{i + 1}"
-                                for i in range(len(data[first_key]))
-                            ]
+                            # Size the header from the longest list so no entry loses values.
+                            width = max(len(value) for value in data.values())
+                            header += [f"autosuggestion_{i + 1}" for i in range(width)]
                             writer.writerow(header)
                             for key, value in data.items():
-                                row = [key] + value
+                                row = [key] + value + [""] * (width - len(value))
                                 writer.writerow(row)
 
                     else:
