@@ -5,6 +5,7 @@ Functions to convert data returned from the Scribe-Data CLI to CSV or TSV files.
 
 import csv
 import json
+from collections.abc import Iterable
 from pathlib import Path
 
 from scribe_data.utils import (
@@ -45,6 +46,27 @@ def _resolve_json_input_path(
 
     export_dir = input_path or DEFAULT_JSON_EXPORT_DIR
     return export_dir / language.lower() / f"{data_type}.json"
+
+
+def _collect_columns(records: Iterable[dict]) -> list[str]:
+    """
+    Collect the keys of all records in the order they first appear.
+
+    Parameters
+    ----------
+    records : Iterable[dict]
+        The records whose keys become columns.
+
+    Returns
+    -------
+    list[str]
+        Every key found in any record, each one once.
+    """
+    columns: dict[str, None] = {}
+    for record in records:
+        columns.update(dict.fromkeys(record))
+
+    return list(columns)
 
 
 def convert_to_csv_or_tsv(
@@ -136,7 +158,7 @@ def convert_to_csv_or_tsv(
                     first_val = next(iter(data.values())) if data else None
                     if isinstance(first_val, dict):
                         # Handle case: { key: { value1: ..., value2: ... } }.
-                        columns = sorted(first_val.keys())
+                        columns = sorted(_collect_columns(data.values()))
                         header = [
                             camel_to_snake(dtype[:-1])
                             if identifier_case == "snake"
@@ -174,7 +196,9 @@ def convert_to_csv_or_tsv(
                                         writer.writerow(row)
 
                             else:
-                                source_columns = list(data[first_key][0])
+                                source_columns = _collect_columns(
+                                    item for value in data.values() for item in value
+                                )
                                 header = [dtype[:-1], *source_columns]
                                 if identifier_case == "snake":
                                     header = [camel_to_snake(col) for col in header]
@@ -194,13 +218,12 @@ def convert_to_csv_or_tsv(
                                 if identifier_case == "snake"
                                 else dtype[:-1]
                             ]
-                            header += [
-                                f"autosuggestion_{i + 1}"
-                                for i in range(len(data[first_key]))
-                            ]
+                            # Size the header from the longest list so no entry loses values.
+                            width = max(len(value) for value in data.values())
+                            header += [f"autosuggestion_{i + 1}" for i in range(width)]
                             writer.writerow(header)
                             for key, value in data.items():
-                                row = [key] + value
+                                row = [key] + value + [""] * (width - len(value))
                                 writer.writerow(row)
 
                     else:
