@@ -358,6 +358,44 @@ def test_cli_convert_to_sqlite_translations_and_nouns(tmp_path: Path) -> None:
     assert len(scribe_row) == 1
 
 
+def test_cli_convert_to_sqlite_sub_language(tmp_path: Path) -> None:
+    """
+    Verify that a sub-language's JSON is read from the folder that `get` writes.
+    """
+    input_dir = tmp_path / "input"
+    output_dir = tmp_path / "output"
+    lang_dir = input_dir / "bokmål_norwegian"
+    lang_dir.mkdir(parents=True)
+
+    translations_data = {"L1": {"lastModified": "2023-01-01", "hus": {"en": "house"}}}
+    (lang_dir / "translations.json").write_text(
+        json.dumps(translations_data), encoding="utf-8"
+    )
+    nouns_data = {"L1": {"singular": "hus", "plural": "hus"}}
+    (lang_dir / "nouns.json").write_text(json.dumps(nouns_data), encoding="utf-8")
+
+    convert_to_sqlite(
+        languages=["bokmål norwegian"],
+        specific_tables=["translations", "nouns"],
+        input_path=input_dir,
+        output_file=output_dir,
+        overwrite=True,
+    )
+
+    noun_db = output_dir / "NBLanguageData.sqlite"
+    assert noun_db.exists()
+    with sqlite3.connect(noun_db) as conn:
+        rows = conn.execute("SELECT * FROM [nouns] WHERE wdLexemeId = 'L1'").fetchall()
+    assert len(rows) == 1
+    assert set(rows[0][1:]) == {"hus"}
+
+    with sqlite3.connect(output_dir / "TranslationData.sqlite") as conn:
+        rows = conn.execute(
+            "SELECT lexeme_id, word, en FROM [bokmål norwegian]"
+        ).fetchall()
+    assert rows == [("L1", "hus", "house")]
+
+
 def test_cli_convert_to_sqlite_skips_missing_json(tmp_path: Path) -> None:
     input_dir = tmp_path / "input"
     input_dir.mkdir()
