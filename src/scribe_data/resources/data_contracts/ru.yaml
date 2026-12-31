@@ -90,11 +90,11 @@ translations:
       sectionTitle: Выберите перевод наречия
 
     article:
-      displayValue: статья
-      sectionTitle: Выберите перевод статьи
+      displayValue: артикль
+      sectionTitle: Выберите перевод артикля
 
     conjunction:
-      displayValue: соединение
+      displayValue: союз
       sectionTitle: Выберите перевод союза
 
     noun:
