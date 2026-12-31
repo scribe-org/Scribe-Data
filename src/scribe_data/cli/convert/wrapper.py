@@ -14,7 +14,48 @@ from scribe_data.utils import (
     DEFAULT_SQLITE_EXPORT_DIR,
     DEFAULT_TSV_EXPORT_DIR,
     DEFAULT_WIKTIONARY_JSON_EXPORT_DIR,
+    format_sublanguage_name,
+    get_language_from_iso,
+    resolve_lang_iso,
 )
+
+# MARK: Languages
+
+
+def _resolve_language_names(languages: list[str] | str | None) -> list[str] | None:
+    """
+    Resolve language names, sub-language names and ISO codes to their full language names.
+
+    Parameters
+    ----------
+    languages : list[str] | str | None
+        The language(s) as passed to the CLI (e.g. 'english', 'en', 'bokmål' or 'nb').
+
+    Returns
+    -------
+    list[str] | None
+        The lowercase full language names (e.g. 'english' or 'bokmål norwegian').
+        Values that cannot be resolved are returned as they were passed.
+    """
+    if not languages:
+        return None
+
+    if isinstance(languages, str):
+        languages = [languages]
+
+    resolved = []
+    for language in languages:
+        iso = resolve_lang_iso(language)
+        if iso is None:
+            resolved.append(language)
+            continue
+
+        resolved.append(
+            format_sublanguage_name(get_language_from_iso(iso).lower()).lower()
+        )
+
+    return resolved
+
 
 # MARK: Wrapper
 
@@ -35,7 +76,7 @@ def convert_wrapper(
     Parameters
     ----------
     languages : list[str]
-        The language(s) of the data to convert.
+        The language(s) of the data to convert, as names, sub-language names or ISO codes.
 
     data_types : list[str]
         The data type(s) of the data to convert.
@@ -63,6 +104,8 @@ def convert_wrapper(
     None
         This function does not return any value; it performs a conversion operation.
     """
+    languages = _resolve_language_names(languages)
+
     # Route the function call to the correct conversion function.
     if output_dir is None:
         output_dir = {
