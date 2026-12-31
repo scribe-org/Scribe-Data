@@ -68,6 +68,52 @@ def test_convert_wrapper_csv_or_tsv_uses_explicit_input_file(
     )
 
 
+@pytest.mark.parametrize(
+    ("language", "expected"),
+    [
+        ("bokmål", "bokmål norwegian"),
+        ("Bokmål", "bokmål norwegian"),
+        ("nb", "bokmål norwegian"),
+        ("Bokmål Norwegian", "bokmål norwegian"),
+        ("en", "english"),
+        ("English", "english"),
+    ],
+)
+@patch("scribe_data.cli.convert.wrapper.convert_to_sqlite", autospec=True)
+def test_convert_wrapper_sqlite_resolves_language_names_and_iso_codes(
+    mock_convert_to_sqlite: MagicMock, language: str, expected: str
+) -> None:
+    convert_wrapper(
+        languages=[language],
+        data_types=["nouns"],
+        input_path=Path("file"),
+        output_dir=Path("/output"),
+        output_type="sqlite",
+    )
+
+    assert mock_convert_to_sqlite.call_args.kwargs["languages"] == [expected]
+
+
+def test_convert_wrapper_csv_resolves_iso_code(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    input_dir = tmp_path / "scribe_data_json_export" / "english"
+    input_dir.mkdir(parents=True)
+    (input_dir / "nouns.json").write_text('{"L1":{"plural":"cats"}}', encoding="utf-8")
+
+    convert_wrapper(
+        languages=["EN"],
+        data_types=["nouns"],
+        input_path=None,
+        output_dir=None,
+        output_type="csv",
+    )
+
+    output_file = tmp_path / "scribe_data_csv_export" / "english" / "nouns.csv"
+    assert output_file.read_text(encoding="utf-8") == "noun,plural\nL1,cats\n"
+
+
 class TestCLIConvertWrapper(unittest.TestCase):
     @pytest.fixture(autouse=True)
     def _setup_fixtures(self, tmp_path):
