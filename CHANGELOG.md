@@ -16,6 +16,10 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
 - The Russian data contract now uses the grammatical terms for article and conjunction ([#784](https://github.com/scribe-org/Scribe-Data/issues/784)).
 
+### ✅ Tests
+
+- Added unit test coverage for `format_data` ([#715](https://github.com/scribe-org/Scribe-Data/issues/715)).
+
 ## Scribe-Data v6.3.0
 
 ### 🐞 Bug Fixes
