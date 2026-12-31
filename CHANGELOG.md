@@ -15,6 +15,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 ### 🐞 Bug Fixes
 
 - The Russian data contract now uses the grammatical terms for article and conjunction ([#784](https://github.com/scribe-org/Scribe-Data/issues/784)).
+- `scribe-data convert` no longer raises an `IndexError` when the JSON file for a data type is an empty object, which is what a query with no results exports.
 
 ## Scribe-Data v6.3.0
 

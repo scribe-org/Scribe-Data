@@ -40,6 +40,25 @@ class TestCLIConvertToCSVorTSV(unittest.TestCase):
 
         self.assertEqual(str(context.exception), "Language '' is not recognized.")
 
+    def test_cli_convert_to_csv_or_tsv_empty_object_is_skipped(self) -> None:
+        # A query that returns no rows exports an empty object, which used to
+        # raise an IndexError when the first key was looked up.
+        input_path = self.tmp_path / "test.json"
+        input_path.write_text("{}", encoding="utf-8")
+        output_dir = self.tmp_path / "output"
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        convert_to_csv_or_tsv(
+            language="German",
+            data_types="nouns",
+            input_path=input_path,
+            output_dir=output_dir,
+            output_type="csv",
+            overwrite=True,
+        )
+
+        assert not (output_dir / "German" / "nouns.csv").exists()
+
     def test_cli_convert_to_csv_or_tsv_standard_dict_to_csv(self) -> None:
         json_data = '{"a": "1", "b": "2"}'
         expected_csv_output = "preposition,value\na,1\nb,2\n"
