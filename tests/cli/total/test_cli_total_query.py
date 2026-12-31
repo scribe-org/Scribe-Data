@@ -198,6 +198,41 @@ class TestGetQidByInput(unittest.TestCase):
 
         self.assertIsNone(get_qid_by_input("invalid_data_type"))
 
+    def test_get_qid_by_input_language_forms(self) -> None:
+        cases = {
+            "English": "Q1860",
+            "en": "Q1860",
+            "hindi": "Q1568",
+            "Hindi Hindustani": "Q1568",
+            "HI": "Q1568",
+            "mandarin chinese": "Q727694",
+            "zh": "Q727694",
+        }
+
+        for language, expected_qid in cases.items():
+            with self.subTest(language=language):
+                self.assertEqual(get_qid_by_input(language), expected_qid)
+
+    def test_get_qid_by_input_unknown_language(self) -> None:
+        for language in ["all", "Martian", "hindi chinese", "xx"]:
+            with self.subTest(language=language):
+                self.assertIsNone(get_qid_by_input(language))
+
+    @patch("scribe_data.cli.total.query.sparql")
+    def test_query_total_lexemes_filters_sub_language_with_main_language(
+        self, mock_sparql: MagicMock
+    ) -> None:
+        mock_sparql.query.return_value.convert.return_value = {
+            "results": {"bindings": [{"total": {"value": "7"}}]}
+        }
+
+        with patch("builtins.print"):
+            result = query_total_lexemes(language="hindi hindustani", data_type="nouns")
+
+        query = mock_sparql.setQuery.call_args[0][0]
+        self.assertIn("?lexeme dct:language wd:Q1568 .", query)
+        self.assertEqual(result, 7)
+
 
 class TestGetDatatypeList(unittest.TestCase):
     @patch("scribe_data.cli.total.print_values.WIKIDATA_QUERIES_DIR")

@@ -15,6 +15,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 ### 🐞 Bug Fixes
 
 - The Russian data contract now uses the grammatical terms for article and conjunction ([#784](https://github.com/scribe-org/Scribe-Data/issues/784)).
+- `total` now counts only the given language when it is a sub-language with its main language (e.g. `"Hindi Hindustani"`) or an ISO code, instead of counting every language on Wikidata ([#788](https://github.com/scribe-org/Scribe-Data/issues/788)).
 
 ## Scribe-Data v6.3.0
 
