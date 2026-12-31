@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 
 from SPARQLWrapper import JSON
 
-from scribe_data.utils import data_type_metadata, language_to_qid
+from scribe_data.utils import data_type_metadata, language_metadata, language_to_qid
 from scribe_data.wikidata.wikidata_utils import sparql
 
 # MARK: QIDs
@@ -35,6 +35,41 @@ def get_qid_by_input(input_str: str | None) -> str | None:
 
         elif input_str in data_type_metadata:
             return data_type_metadata[input_str]
+
+        return get_language_qid_by_name_or_iso(input_str)
+
+    return None
+
+
+def get_language_qid_by_name_or_iso(language: str) -> str | None:
+    """
+    Retrieve the QID of a language given in any form that the CLI accepts.
+
+    Parameters
+    ----------
+    language : str
+        A language name in any case, a sub-language with its main language
+        (e.g. "Hindi Hindustani") or an ISO code (e.g. "hi").
+
+    Returns
+    -------
+    str | None
+        The QID of the language, or None if it is not a language Scribe-Data supports.
+    """
+    key = language.strip().lower()
+    if key in language_to_qid:
+        return language_to_qid[key]
+
+    for main_lang, lang_data in language_metadata.items():
+        if "sub_languages" not in lang_data:
+            if key == lang_data.get("iso"):
+                return lang_data.get("qid")
+
+            continue
+
+        for sub_lang, sub_data in lang_data["sub_languages"].items():
+            if key in (f"{sub_lang} {main_lang}", sub_data.get("iso")):
+                return sub_data.get("qid")
 
     return None
 
