@@ -15,6 +15,7 @@ Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 ### 🐞 Bug Fixes
 
 - `download_wiktionary_dumps` now downloads all requested languages instead of returning after the first language ([#766](https://github.com/scribe-org/Scribe-Data/issues/766)).
+- The Russian data contract now uses the grammatical terms for article and conjunction ([#784](https://github.com/scribe-org/Scribe-Data/issues/784)).
 
 ## Scribe-Data v6.3.0
 
